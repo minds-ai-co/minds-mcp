@@ -40,8 +40,8 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | `export_study` | Export Study Results | Queues Study results export: executive/full reports in PDF/DOCX/PPTX/Markdown; raw CSV/XLS/SPSS SAV. | destructive | flows:read |
 | `duplicate_study` | Duplicate Study | Permanently copy a Study with its questions and results over the same Audiences. | writes | flows:write |
 | `export_heatmap` | Export Website Heatmap | Exports a completed website heatmap by Study/message ID as a ZIP of stored screenshots and overlays. | destructive | flows:read |
-| `get_study_heatmap` | Read Study Asset Heatmap | Read saved attention by assetKey and, for monadic Studies, variantId. | read-only | flows:read |
-| `start_study_heatmap` | Start Study Asset Heatmap | Start or retry analysis of an assigned original file, image, video or public website, including a monadic variantId. | destructive | flows:write |
+| `get_study_heatmap` | Read Study Asset Heatmap | Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. | read-only | flows:read |
+| `start_study_heatmap` | Start Study Asset Heatmap | Start or retry analysis of one assigned file, image, video or public website, including a monadic variantId. | destructive | flows:write |
 | `export_mind` | Export Mind Persona Profile | Exports an existing Mind by ID/name: inline Markdown by default, or PDF/DOCX/PPTX. | destructive | sparks:read |
 | `get_shared_mind_knowledge` | Read Shared Mind Sources | Returns stored public Mind sources/assessments by share ID, including shares outside the private workspace. | read-only | sparks:read |
 | `create_study_plan` | Draft Research in an Existing Study | Saves a non-executing research draft in an existing Study, including a multi-question concept test or survey. | destructive | flows:write |

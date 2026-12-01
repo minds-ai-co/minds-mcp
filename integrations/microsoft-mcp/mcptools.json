@@ -2416,6 +2416,24 @@
                 "file_id"
               ]
             }
+          },
+          "studyLocale": {
+            "description": "Supported language of the Study: its labels, number formatting, exports and report. Set it only when the user names the Study's language. Omit it otherwise: the Study then takes the language of its confirmed plan, else the language its questions are written in.",
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "de",
+              "zh",
+              "tr",
+              "ar",
+              "ja",
+              "ko",
+              "it",
+              "nl",
+              "pt"
+            ]
           }
         },
         "required": [
@@ -4464,7 +4482,7 @@
     {
       "name": "get_study_heatmap",
       "title": "Read Study Asset Heatmap",
-      "description": "Read saved attention by assetKey and, for monadic Studies, variantId. No new analysis, website visits, or response charges.",
+      "description": "Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. No new analysis, website visits, or charges.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4481,7 +4499,7 @@
             "minLength": 1
           },
           "assetKey": {
-            "description": "Saved upload path or normalized URL of an assigned asset. On start, this reuses completed analysis for that asset. Omitting it may replace derived results. Omit for a monadic website selected by variantId alone.",
+            "description": "Saved upload path or normalized URL of an assigned asset, copied from an entry of the heatmap read's `assets` (`selection: \"pick\"` means several images, videos or files: start one, e.g. `{\"messageId\":\"<id>\",\"assetKey\":\"chat/u1/b.png\"}`). Only that asset is analyzed; an eligible pick is included with the Study, and a repeat returns the existing analysis. With several, a start without it is refused (`ASSET_KEY_REQUIRED`). Omit for a website.",
             "type": "string",
             "minLength": 1
           },
@@ -6877,17 +6895,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/audience.bac945122f5a.html",
+          "resourceUri": "ui://widget/audience.8260655af961.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/audience.bac945122f5a.html",
+        "openai/outputTemplate": "ui://widget/audience.8260655af961.html",
         "openai/scopes": [
           "sparks:read"
         ],
-        "ui/resourceUri": "ui://widget/audience.bac945122f5a.html"
+        "ui/resourceUri": "ui://widget/audience.8260655af961.html"
       }
     },
     {
@@ -6972,17 +6990,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/plan.948e5fc5d7d4.html",
+          "resourceUri": "ui://widget/plan.e2ee77264d5a.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/plan.948e5fc5d7d4.html",
+        "openai/outputTemplate": "ui://widget/plan.e2ee77264d5a.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/plan.948e5fc5d7d4.html"
+        "ui/resourceUri": "ui://widget/plan.e2ee77264d5a.html"
       }
     },
     {
@@ -7369,17 +7387,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.d10acf7d0afb.html",
+          "resourceUri": "ui://widget/response.d35fbaa57390.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.d10acf7d0afb.html",
+        "openai/outputTemplate": "ui://widget/response.d35fbaa57390.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.d10acf7d0afb.html"
+        "ui/resourceUri": "ui://widget/response.d35fbaa57390.html"
       }
     },
     {
@@ -9653,7 +9671,7 @@
     {
       "name": "start_study_heatmap",
       "title": "Start Study Asset Heatmap",
-      "description": "Start or retry analysis of an assigned original file, image, video or public website, including a monadic variantId. Mosaic prepares original files internally and retains saved material findings and visual groups. Eligible Mosaic Reactions start automatically with the Study and use no additional response credits. Other paid or legacy analysis requires approval, a paid plan and one response per Mind. Preserves question answers.",
+      "description": "Start or retry analysis of one assigned file, image, video or public website, including a monadic variantId. One stimulus per Mind starts automatically with the Study; with several images, videos or files nothing does: pass one assetKey from `assets`. Eligible starts use no extra response credits; a repeat reuses the analysis. Other paid or legacy analysis needs approval, a paid plan and one response per Mind.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9670,7 +9688,7 @@
             "minLength": 1
           },
           "assetKey": {
-            "description": "Saved upload path or normalized URL of an assigned asset. On start, this reuses completed analysis for that asset. Omitting it may replace derived results. Omit for a monadic website selected by variantId alone.",
+            "description": "Saved upload path or normalized URL of an assigned asset, copied from an entry of the heatmap read's `assets` (`selection: \"pick\"` means several images, videos or files: start one, e.g. `{\"messageId\":\"<id>\",\"assetKey\":\"chat/u1/b.png\"}`). Only that asset is analyzed; an eligible pick is included with the Study, and a repeat returns the existing analysis. With several, a start without it is refused (`ASSET_KEY_REQUIRED`). Omit for a website.",
             "type": "string",
             "minLength": 1
           },
@@ -10684,7 +10702,7 @@
             ]
           },
           "surveys": {
-            "description": "Which surveys to validate against. Omit, with no benchmark or conversationFiles, to find and use the best-fitting published surveys.",
+            "description": "Which surveys to validate against, or `adResults` to validate against real ad results instead. Omit, with no benchmark or conversationFiles, to find and use the best-fitting published surveys.",
             "type": "object",
             "properties": {
               "benchmarkIds": {
@@ -10733,6 +10751,101 @@
               "findSurveys": {
                 "description": "With files: also find and use the best-fitting published surveys. Without files, benchmarkIds or benchmark a search always runs.",
                 "type": "boolean"
+              },
+              "adResults": {
+                "description": "Validate against how real ads did instead of surveys. The Minds rank the campaign's ads seeing only each ad's copy and image or video under a neutral label; the ranking is fixed before any result is read and scored against the campaign's real results on its objective. Pass it alone: not with surveys, benchmark or conversationFiles survey files. A connected LinkedIn campaign is re-read daily and the check scores itself once each ad has about 1,000 impressions and 10 clicks. Studies with two or more ads from one campaign, and Audiences created from a campaign's targeting, are checked automatically: start one only for an export or a campaign that was not imported.",
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "linkedin-ads",
+                      "export"
+                    ],
+                    "description": "`linkedin-ads` for a connected LinkedIn ad account, `export` for an uploaded Campaign Manager or Ads Manager export."
+                  },
+                  "accountId": {
+                    "description": "With `linkedin-ads`: the ad account id.",
+                    "type": "string",
+                    "pattern": "^\\d{1,30}$"
+                  },
+                  "campaignId": {
+                    "description": "With `linkedin-ads`: the campaign id. With `export`: which campaign of the file, when it holds several (the one with the most impressions by default).",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "adIds": {
+                    "description": "With `linkedin-ads`: the ads to compare (LinkedIn creative URNs). All of the campaign's ads, up to 10, when omitted.",
+                    "minItems": 2,
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^urn:li:sponsoredCreative:\\d{1,30}$"
+                    }
+                  },
+                  "file": {
+                    "description": "With `export`: the export file (CSV). A file shared in the chat can be passed as conversationFiles instead.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "url": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "images": {
+                    "description": "With `export`: an image for each ad the export names that is not among the ads imported into your Studies. A start without them answers `ad_images_needed` with the ads to add.",
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "adId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "adId",
+                        "name",
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "checkId": {
+                    "description": "With action `cancel`: the ad results check to stop.",
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": false
               }
             },
             "additionalProperties": false

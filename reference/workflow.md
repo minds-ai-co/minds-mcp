@@ -214,7 +214,7 @@ Starts or cancels a validation of an Audience against real survey results: the b
 | --- | --- | --- | --- |
 | `audience` | No | object | The Audience to validate, by id (preferred) or name. |
 | `action` | No | "start", "cancel" | `start` a validation (default) or `cancel` one that has not asked any survey yet. Default: "start". |
-| `surveys` | No | object | Which surveys to validate against. Omit, with no benchmark or conversationFiles, to find and use the best-fitting published surveys. |
+| `surveys` | No | object | Which surveys to validate against, or `adResults` to validate against real ad results instead. Omit, with no benchmark or conversationFiles, to find and use the best-fitting published surveys. |
 | `conversationFiles` | No | array | Survey files shared in the chat, read together with files as one survey. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 | `benchmark` | No | object | Your own survey results as aggregated shares, to validate against your own numbers instead of files or published surveys. Pass it alone: not with benchmarkIds, files, conversationFiles or findSurveys. It is asked as given (no 8-question minimum, at most 60 questions asked), except questions that are distributions the Audience was built from. Every object is closed (an unknown field is an error), shares are fractions from 0 to 1, and option labels must match exactly between `response` and `targets`. A survey that does not fit is refused before anything is reserved, with every problem listed; fix those and send it again. |
 | `batchId` | No | string | The validation batch to cancel (action `cancel`). |
@@ -264,6 +264,7 @@ Creation is atomic; partial Audience failures roll back. Studies are private. Li
 | `isLinkSharingEnabled` | No | boolean | Set true ONLY when the user explicitly asked for a public/shareable Study link. Defaults to false: the Study is private to its owner and no share URL is generated. Enabling this ALSO publishes every attached Audience and every Mind inside them at world-readable URLs — including pre-existing Audiences passed via audienceIds. Do not enable it to "be helpful". Default: false. |
 | `allowDuplicateName` | No | boolean | Create even though a Study with exactly this name exists. Only when the user asked for a separate Study with the same name. |
 | `conversationFiles` | No | array | Stimulus for the new Study, stored in Minds and returned as attachments (url, path) to pass with its questions. Respondents see a file only once a question carries it. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
+| `studyLocale` | No | "en", "es", "fr", "de", "zh", "tr", "ar", "ja", "ko", "it", "nl", "pt" | Supported language of the Study: its labels, number formatting, exports and report. Set it only when the user names the Study's language. Omit it otherwise: the Study then takes the language of its confirmed plan, else the language its questions are written in. |
 
 ## Ask One Standalone Question in a Study
 
@@ -375,14 +376,14 @@ Exports a completed website heatmap by Study/message ID as a ZIP of stored scree
 
 Tool: `get_study_heatmap`
 
-Read saved attention by assetKey and, for monadic Studies, variantId. No new analysis, website visits, or response charges.
+Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. No new analysis, website visits, or charges.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
 | `studyId` | No | string |  |
 | `studyName` | No | string |  |
 | `messageId` | Yes | string |  |
-| `assetKey` | No | string | Saved upload path or normalized URL of an assigned asset. On start, this reuses completed analysis for that asset. Omitting it may replace derived results. Omit for a monadic website selected by variantId alone. |
+| `assetKey` | No | string | Saved upload path or normalized URL of an assigned asset, copied from an entry of the heatmap read's `assets` (`selection: "pick"` means several images, videos or files: start one, e.g. `{"messageId":"<id>","assetKey":"chat/u1/b.png"}`). Only that asset is analyzed; an eligible pick is included with the Study, and a repeat returns the existing analysis. With several, a start without it is refused (`ASSET_KEY_REQUIRED`). Omit for a website. |
 | `variantId` | No | string | For monadic Studies, the selected variant. Only that variant's assigned stimuli and frozen Minds are used. Variants can have separate results for the same asset. |
 | `explanation` | No | object |  |
 
@@ -390,14 +391,14 @@ Read saved attention by assetKey and, for monadic Studies, variantId. No new ana
 
 Tool: `start_study_heatmap`
 
-Start or retry analysis of an assigned original file, image, video or public website, including a monadic variantId. Mosaic prepares original files internally and retains saved material findings and visual groups. Eligible Mosaic Reactions start automatically with the Study and use no additional response credits. Other paid or legacy analysis requires approval, a paid plan and one response per Mind. Preserves question answers.
+Start or retry analysis of one assigned file, image, video or public website, including a monadic variantId. One stimulus per Mind starts automatically with the Study; with several images, videos or files nothing does: pass one assetKey from `assets`. Eligible starts use no extra response credits; a repeat reuses the analysis. Other paid or legacy analysis needs approval, a paid plan and one response per Mind.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
 | `studyId` | No | string |  |
 | `studyName` | No | string |  |
 | `messageId` | Yes | string |  |
-| `assetKey` | No | string | Saved upload path or normalized URL of an assigned asset. On start, this reuses completed analysis for that asset. Omitting it may replace derived results. Omit for a monadic website selected by variantId alone. |
+| `assetKey` | No | string | Saved upload path or normalized URL of an assigned asset, copied from an entry of the heatmap read's `assets` (`selection: "pick"` means several images, videos or files: start one, e.g. `{"messageId":"<id>","assetKey":"chat/u1/b.png"}`). Only that asset is analyzed; an eligible pick is included with the Study, and a repeat returns the existing analysis. With several, a start without it is refused (`ASSET_KEY_REQUIRED`). Omit for a website. |
 | `variantId` | No | string | For monadic Studies, the selected variant. Only that variant's assigned stimuli and frozen Minds are used. Variants can have separate results for the same asset. |
 | `explanation` | No | object |  |
 
