@@ -159,8 +159,8 @@ the full list with access levels is in [reference/tools.md](reference/tools.md).
 | `export_study` | Queues Study results export: executive/full reports in PDF/DOCX/PPTX/Markdown; raw CSV/XLS/SPSS SAV. |
 | `duplicate_study` | Permanently copy a Study with its questions and results over the same Audiences. |
 | `export_heatmap` | Exports a completed website heatmap by Study/message ID as a ZIP of stored screenshots and overlays. |
-| `get_study_heatmap` | Read saved attention by assetKey and, for monadic Studies, variantId. |
-| `start_study_heatmap` | Start or retry analysis of an assigned original file, image, video or public website, including a monadic variantId. |
+| `get_study_heatmap` | Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. |
+| `start_study_heatmap` | Start or retry analysis of one assigned file, image, video or public website, including a monadic variantId. |
 | `export_mind` | Exports an existing Mind by ID/name: inline Markdown by default, or PDF/DOCX/PPTX. |
 | `get_shared_mind_knowledge` | Returns stored public Mind sources/assessments by share ID, including shares outside the private workspace. |
 | `create_study_plan` | Saves a non-executing research draft in an existing Study, including a multi-question concept test or survey. |
