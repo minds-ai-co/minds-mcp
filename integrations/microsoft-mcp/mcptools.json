@@ -7387,17 +7387,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.d35fbaa57390.html",
+          "resourceUri": "ui://widget/response.a725e9f21e57.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.d35fbaa57390.html",
+        "openai/outputTemplate": "ui://widget/response.a725e9f21e57.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.d35fbaa57390.html"
+        "ui/resourceUri": "ui://widget/response.a725e9f21e57.html"
       }
     },
     {
