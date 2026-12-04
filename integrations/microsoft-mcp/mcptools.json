@@ -5064,7 +5064,7 @@
             ]
           },
           "exportStatus": {
-            "description": "Status of the requested asynchronous export job, if any."
+            "description": "Status of the requested asynchronous export job, if any. A completed partial export lists `incompleteQuestions`: questions that could not be completed, whose saved replies are included in the file and marked there."
           },
           "formations": {
             "description": "Audience breakdowns available for the results."
@@ -6895,17 +6895,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/audience.81b90f353abb.html",
+          "resourceUri": "ui://widget/audience.1d6f48b4c41f.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/audience.81b90f353abb.html",
+        "openai/outputTemplate": "ui://widget/audience.1d6f48b4c41f.html",
         "openai/scopes": [
           "sparks:read"
         ],
-        "ui/resourceUri": "ui://widget/audience.81b90f353abb.html"
+        "ui/resourceUri": "ui://widget/audience.1d6f48b4c41f.html"
       }
     },
     {
@@ -6990,17 +6990,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/plan.430725f4dacd.html",
+          "resourceUri": "ui://widget/plan.3c5da9af9b0f.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/plan.430725f4dacd.html",
+        "openai/outputTemplate": "ui://widget/plan.3c5da9af9b0f.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/plan.430725f4dacd.html"
+        "ui/resourceUri": "ui://widget/plan.3c5da9af9b0f.html"
       }
     },
     {
@@ -7331,7 +7331,7 @@
             ]
           },
           "exportStatus": {
-            "description": "Status of the requested asynchronous export job, if any."
+            "description": "Status of the requested asynchronous export job, if any. A completed partial export lists `incompleteQuestions`: questions that could not be completed, whose saved replies are included in the file and marked there."
           },
           "formations": {
             "description": "Audience breakdowns available for the results."
@@ -7387,17 +7387,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.ed479ab836d2.html",
+          "resourceUri": "ui://widget/response.26965a6821a5.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.ed479ab836d2.html",
+        "openai/outputTemplate": "ui://widget/response.26965a6821a5.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.ed479ab836d2.html"
+        "ui/resourceUri": "ui://widget/response.26965a6821a5.html"
       }
     },
     {
