@@ -4482,7 +4482,7 @@
     {
       "name": "get_study_heatmap",
       "title": "Read Study Asset Heatmap",
-      "description": "Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. No new analysis, website visits, or charges.",
+      "description": "Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. No new analysis, website visits, or charges. Audio has no heatmap; `audioAnalysis` holds segments, drop-off, completion and each Mind's path.",
       "inputSchema": {
         "type": "object",
         "properties": {

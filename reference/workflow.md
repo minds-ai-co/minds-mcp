@@ -376,7 +376,7 @@ Exports a completed website heatmap by Study/message ID as a ZIP of stored scree
 
 Tool: `get_study_heatmap`
 
-Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. No new analysis, website visits, or charges.
+Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. No new analysis, website visits, or charges. Audio has no heatmap; `audioAnalysis` holds segments, drop-off, completion and each Mind's path.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
