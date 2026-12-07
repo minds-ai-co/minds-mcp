@@ -56,6 +56,17 @@ Imports supplied UTF-8 text, Markdown, CSV and JSON research files into account-
 | `groundingJson` | No | string | Optional explicitly supplied distribution JSON (the grounding object, not respondent rows). Sources are bound to the files in request order: existingFiles followed by files. Import does not assert independent verification of the supplied percentages. |
 | `conversationFiles` | No | array | Research files (text, Markdown, CSV, JSON) imported like existingFiles; in sourceIdx order they follow existingFiles and precede files. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 
+## Upload a Local File
+
+Tool: `create_file_upload`
+
+Upload a file from your own machine (a local path such as ~/ad.png) into the user's Minds storage, so any tool can attach it. Use it for every local file that has no public URL and was not shared in this chat; Minds cannot read local paths. Call once per file. It returns `uploadUrl`, `headers` and `path`: send the raw bytes with one HTTP PUT, e.g. `curl -X PUT -H "Content-Type: image/png" --data-binary @/path/to/ad.png "<uploadUrl>"`, then pass `path` as the file's path, or `url` in a field that takes only a url, in attachments, files or sources of the tool that needs it. The upload URL works once, for two hours, up to 100 MB. Needs a shell or HTTP client that can PUT; without one, share the file in the chat or upload it in the Minds app.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `fileName` | Yes | string | File name with its extension, e.g. facade-before.png. |
+| `contentType` | Yes | string | MIME type of the file, e.g. image/png, image/jpeg, application/pdf, video/mp4. |
+
 ## Create a Grounded Audience from a Brief
 
 Tool: `create_audience_from_brief`
@@ -142,7 +153,7 @@ Attachments can be URLs, Minds uploads or files shared in the conversation (uplo
 | `question` | Yes | string | Exactly one respondent-visible standalone question for every Mind in the Audience. The system may classify or reformat it, but any text in this field can reach the Minds and influence their answers. Include only the question and the instructions the Minds should receive. Material the question is about (a pasted newsletter, email, ad copy or concept text) goes in textAttachments, verbatim, not here. Never place planner-only or MCP-client orchestration instructions here. Keep it as short as the ask allows: the question itself and only as much scenario context as the respondent needs to answer it. For a choice or numeric question, set answerContract: the answer type, the scale range and its labels, the choice options and any selection limit live there and are shown and enforced from there, so never restate them in this text (no option lists, no "Answer on a scale from 0 to 10", no "Choose one"). Only without answerContract does the research reader take the answer contract from this text; then state the options as the respondent would read them, with their complete labels, order and selection instructions. Numbered answer options do not by themselves make a request a multi-question battery. An invalid or ambiguous reading stops for retry or planning before execution. |
 | `answerContract` | No | object | Optional answer contract for this one question: type (categorical for exactly one choice, multiselect for several with maxSelections, ranking to order every option, scale with an inclusive finite numeric scaleRange and, when its ends have wording, scaleAnchors (low, high, and mid for an exact middle value), qualitative for a genuinely open answer) plus categoricalOptions or scaleRange. When set, it is the question's executed answer format, used instead of reading the format from the question text, so the question text stays the short ask. Set it whenever the answer format is known; omit it only for a genuinely open question or when the format is not decided. |
 | `name` | No | string | Optional name for the Study created to ask this question. Defaults to the Audience name. |
-| `attachments` | No | array | Files/images processed once and given to every Audience member as context. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file. |
+| `attachments` | No | array | Files/images processed once and given to every Audience member as context. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file. |
 | `textAttachments` | No | array | Pasted material the question is about: a newsletter, an email, ad copy, a concept or any other text the user shared and wants the Minds to react to. Put it here verbatim, one entry per piece, instead of inside the question. Each entry is stored as a Markdown file and given to the Minds like an uploaded attachment; a brief or background note sent here is read as such and not shown to them. |
 | `conversationFiles` | No | array | Stimulus files given to every Audience member, alongside any attachments. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 
@@ -746,14 +757,14 @@ Deprecated alias of create_study_plan and revise_study_plan; identical behaviour
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
-| `request` | No | See schema |  |
-| `questions` | No | See schema |  |
-| `idempotencyKey` | No | See schema |  |
+| `request` | No | string |  |
+| `questions` | No | array |  |
+| `idempotencyKey` | No | string |  |
 | `conversationFiles` | No | array | Stimulus files for the planned block, added to stimulus.attachments. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
-| `study` | No | See schema |  |
-| `draft` | No | See schema |  |
-| `stimulus` | No | See schema |  |
-| `policy` | No | See schema |  |
+| `study` | No | object |  |
+| `draft` | No | object |  |
+| `stimulus` | No | object |  |
+| `policy` | No | object |  |
 
 ## Run a Confirmed Multi-Question Block
 
@@ -763,11 +774,11 @@ Deprecated alias of start_study_run; identical behaviour.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
-| `confirmed` | No | See schema |  |
-| `advancedMethodOptIn` | No | See schema |  |
-| `audienceIds` | No | See schema |  |
-| `idempotencyKey` | No | See schema |  |
-| `modelConnection` | No | See schema |  |
-| `study` | No | See schema |  |
-| `draft` | No | See schema |  |
-| `resume` | No | See schema |  |
+| `confirmed` | No | boolean |  |
+| `advancedMethodOptIn` | No | boolean |  |
+| `audienceIds` | No | array |  |
+| `idempotencyKey` | No | string |  |
+| `modelConnection` | No | object |  |
+| `study` | No | object |  |
+| `draft` | No | object |  |
+| `resume` | No | object |  |

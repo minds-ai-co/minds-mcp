@@ -244,7 +244,7 @@
             "type": "string"
           },
           "attachments": {
-            "description": "Files/images processed once and given to every Audience member as context. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+            "description": "Files/images processed once and given to every Audience member as context. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
             "type": "array",
             "items": {
               "type": "object",
@@ -749,7 +749,7 @@
                 }
               },
               "attachments": {
-                "description": "Files/images processed once and given to every participating Mind. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+                "description": "Files/images processed once and given to every participating Mind. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -1834,7 +1834,7 @@
                 }
               },
               "files": {
-                "description": "Optional already-uploaded research files. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file. The server analyzes these through the same extended screener/questionnaire path as the in-app New Audience uploader, including study roles, screening and quota rules, review distributions, and grounding provenance. Every file shapes the grounding. A file enters the members' own knowledge when the reading classifies it as supporting material, or when it is a summary/crosstab spreadsheet rather than respondent rows. The result's withheldFromMemberKnowledge names each other file with its reason (respondent_dataset, study_report, questionnaire, screener, distribution_source, tabular for a respondent-level spreadsheet; or, when it was not classified as supporting material: unreadable when its text could not be read, not_covered when the reading of the material did not include it, not_read when no reading of the material was available).",
+                "description": "Optional already-uploaded research files. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file. The server analyzes these through the same extended screener/questionnaire path as the in-app New Audience uploader, including study roles, screening and quota rules, review distributions, and grounding provenance. Every file shapes the grounding. A file enters the members' own knowledge when the reading classifies it as supporting material, or when it is a summary/crosstab spreadsheet rather than respondent rows. The result's withheldFromMemberKnowledge names each other file with its reason (respondent_dataset, study_report, questionnaire, screener, distribution_source, tabular for a respondent-level spreadsheet; or, when it was not classified as supporting material: unreadable when its text could not be read, not_covered when the reading of the material did not include it, not_read when no reading of the material was available).",
                 "maxItems": 20,
                 "type": "array",
                 "items": {
@@ -1847,7 +1847,7 @@
                     "url": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "URL of an already-uploaded file. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file."
+                      "description": "URL of an already-uploaded file. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file."
                     }
                   },
                   "required": [
@@ -2291,6 +2291,87 @@
         "openai/toolInvocation/invoked": "Audience operation updated",
         "openai/fileParams": [
           "conversationFiles"
+        ]
+      }
+    },
+    {
+      "name": "create_file_upload",
+      "title": "Upload a Local File",
+      "description": "Upload a file from your own machine (a local path such as ~/ad.png) into the user's Minds storage, so any tool can attach it. Use it for every local file that has no public URL and was not shared in this chat; Minds cannot read local paths. Call once per file. It returns `uploadUrl`, `headers` and `path`: send the raw bytes with one HTTP PUT, e.g. `curl -X PUT -H \"Content-Type: image/png\" --data-binary @/path/to/ad.png \"<uploadUrl>\"`, then pass `path` as the file's path, or `url` in a field that takes only a url, in attachments, files or sources of the tool that needs it. The upload URL works once, for two hours, up to 100 MB. Needs a shell or HTTP client that can PUT; without one, share the file in the chat or upload it in the Minds app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "description": "File name with its extension, e.g. facade-before.png."
+          },
+          "contentType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "description": "MIME type of the file, e.g. image/png, image/jpeg, application/pdf, video/mp4."
+          }
+        },
+        "required": [
+          "fileName",
+          "contentType"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uploadUrl": {
+            "description": "Signed URL that accepts one HTTP PUT of the raw file bytes, valid for two hours.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headers": {
+            "description": "Headers to send with the PUT (Content-Type)."
+          },
+          "path": {
+            "description": "Minds storage path (chat/<userId>/...) to pass as the file's path once the PUT succeeded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Durable Minds URL of the file once stored; accepted wherever a file url is.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiresAt": {
+            "description": "When uploadUrl stops accepting the PUT.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Upload a Local File",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/visibility": "public",
+        "openai/scopes": [
+          "flows:write"
         ]
       }
     },
@@ -3280,7 +3361,7 @@
             "type": "object",
             "properties": {
               "source": {
-                "description": "The one main source this study is about. When Minds must evaluate pasted text, use kind prompt and put the exact respondent-visible material in content. Keep research objectives, requested questions, and planner-only instructions in request. Content is only the material respondents judge; the planner sets aside anything else it finds there. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+                "description": "The one main source this study is about. When Minds must evaluate pasted text, use kind prompt and put the exact respondent-visible material in content. Keep research objectives, requested questions, and planner-only instructions in request. Content is only the material respondents judge; the planner sets aside anything else it finds there. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
                 "type": "object",
                 "properties": {
                   "kind": {
@@ -3300,7 +3381,7 @@
                     "minLength": 1
                   },
                   "url": {
-                    "description": "Fetchable source URL. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+                    "description": "Fetchable source URL. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
                     "type": "string",
                     "minLength": 1
                   },
@@ -3320,7 +3401,7 @@
                 ]
               },
               "attachments": {
-                "description": "Files and websites available to the planned Study (one question block, at most 100). With multiple assets, map every question explicitly (use [] for no assets); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into durable Minds storage before the draft is saved. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+                "description": "Files and websites available to the planned Study (one question block, at most 100). With multiple assets, map every question explicitly (use [] for no assets); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into durable Minds storage before the draft is saved. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
                 "maxItems": 100,
                 "type": "array",
                 "items": {
@@ -6287,9 +6368,16 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "request": {},
-          "questions": {},
-          "idempotencyKey": {},
+          "request": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {}
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
           "conversationFiles": {
             "description": "Stimulus files for the planned block, added to stimulus.attachments. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id.",
             "type": "array",
@@ -6323,10 +6411,26 @@
               ]
             }
           },
-          "study": {},
-          "draft": {},
-          "stimulus": {},
-          "policy": {}
+          "study": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "draft": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "stimulus": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "policy": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          }
         },
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
@@ -7387,17 +7491,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.3a25e0f68af1.html",
+          "resourceUri": "ui://widget/response.4622eabb4057.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.3a25e0f68af1.html",
+        "openai/outputTemplate": "ui://widget/response.4622eabb4057.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.3a25e0f68af1.html"
+        "ui/resourceUri": "ui://widget/response.4622eabb4057.html"
       }
     },
     {
@@ -8108,7 +8212,7 @@
             "type": "object",
             "properties": {
               "source": {
-                "description": "The one main source this study is about. When Minds must evaluate pasted text, use kind prompt and put the exact respondent-visible material in content. Keep research objectives, requested questions, and planner-only instructions in request. Content is only the material respondents judge; the planner sets aside anything else it finds there. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+                "description": "The one main source this study is about. When Minds must evaluate pasted text, use kind prompt and put the exact respondent-visible material in content. Keep research objectives, requested questions, and planner-only instructions in request. Content is only the material respondents judge; the planner sets aside anything else it finds there. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
                 "type": "object",
                 "properties": {
                   "kind": {
@@ -8128,7 +8232,7 @@
                     "minLength": 1
                   },
                   "url": {
-                    "description": "Fetchable source URL. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+                    "description": "Fetchable source URL. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
                     "type": "string",
                     "minLength": 1
                   },
@@ -8148,7 +8252,7 @@
                 ]
               },
               "attachments": {
-                "description": "Files and websites available to the planned Study (one question block, at most 100). With multiple assets, map every question explicitly (use [] for no assets); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into durable Minds storage before the draft is saved. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
+                "description": "Files and websites available to the planned Study (one question block, at most 100). With multiple assets, map every question explicitly (use [] for no assets); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into durable Minds storage before the draft is saved. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file.",
                 "maxItems": 100,
                 "type": "array",
                 "items": {
@@ -8796,14 +8900,39 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "confirmed": {},
-          "advancedMethodOptIn": {},
-          "audienceIds": {},
-          "idempotencyKey": {},
-          "modelConnection": {},
-          "study": {},
-          "draft": {},
-          "resume": {}
+          "confirmed": {
+            "type": "boolean"
+          },
+          "advancedMethodOptIn": {
+            "type": "boolean"
+          },
+          "audienceIds": {
+            "type": "array",
+            "items": {}
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "modelConnection": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "study": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "draft": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "resume": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          }
         },
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
@@ -10732,7 +10861,7 @@
                     "url": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "URL of the survey file. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path. Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one; elsewhere a PDF or image without a public URL has no MCP route and is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file."
+                      "description": "URL of the survey file. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file."
                     }
                   },
                   "required": [

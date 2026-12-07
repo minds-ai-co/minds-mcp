@@ -6,8 +6,8 @@ The remote server is the source of truth for current schemas. This page is
 regenerated from the live server card; let the connected client inspect the
 live tool definition before constructing a call.
 
-The server advertises **54 tools** through ordinary `tools/list` discovery.
-There are **78 canonical callable tools**, excluding aliases.
+The server advertises **55 tools** through ordinary `tools/list` discovery.
+There are **79 canonical callable tools**, excluding aliases.
 Access reflects the server annotations; destructive operations may delete or
 replace stored data. Inspect the schema and confirmation requirements before calling.
 
@@ -18,6 +18,7 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | `list_audiences` | List Audiences | For a listing or search reply, include both the returned top-level workspaceUrl and each listed Audience's workspaceUrl verbatim in inline code: scheme, query and trailing slash. | read-only | sparks:read |
 | `list_formations` | List Audience Segmentations | Lists Audience segmentations for filters; may save defaults and recover builds, replacing subgroup memberships. | destructive | sparks:read |
 | `import_audience_sources` | Import Audience Research Sources | Imports supplied UTF-8 text, Markdown, CSV and JSON research files into account-owned storage. | writes | sparks:write |
+| `create_file_upload` | Upload a Local File | Upload a file from your own machine (a local path such as ~/ad.png) into the user's Minds storage, so any tool can attach it. | writes | flows:write |
 | `create_audience_from_brief` | Create a Grounded Audience from a Brief | Builds grounded Audience/Mind profiles with exact segment allocation. | destructive | sparks:write |
 | `get_audience_creation_progress` | Audience creation progress | Read-only; never starts or retries work. | read-only | sparks:read |
 | `render_audience_review` | Show Audience Creation | Shows source research, distributions, proposed Minds, the draft and training for one or more Audience operations, display only: the user confirms or asks for changes in chat. | read-only | sparks:read |
