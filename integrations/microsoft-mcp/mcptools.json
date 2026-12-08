@@ -6999,17 +6999,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/audience.4cff3fda7c99.html",
+          "resourceUri": "ui://widget/audience.3fff94543deb.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/audience.4cff3fda7c99.html",
+        "openai/outputTemplate": "ui://widget/audience.3fff94543deb.html",
         "openai/scopes": [
           "sparks:read"
         ],
-        "ui/resourceUri": "ui://widget/audience.4cff3fda7c99.html"
+        "ui/resourceUri": "ui://widget/audience.3fff94543deb.html"
       }
     },
     {
@@ -7094,17 +7094,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/plan.f46171fb3b90.html",
+          "resourceUri": "ui://widget/plan.9ad7fe209f2d.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/plan.f46171fb3b90.html",
+        "openai/outputTemplate": "ui://widget/plan.9ad7fe209f2d.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/plan.f46171fb3b90.html"
+        "ui/resourceUri": "ui://widget/plan.9ad7fe209f2d.html"
       }
     },
     {
@@ -7491,17 +7491,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.a2c5340a325e.html",
+          "resourceUri": "ui://widget/response.14196c653e79.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.a2c5340a325e.html",
+        "openai/outputTemplate": "ui://widget/response.14196c653e79.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.a2c5340a325e.html"
+        "ui/resourceUri": "ui://widget/response.14196c653e79.html"
       }
     },
     {
