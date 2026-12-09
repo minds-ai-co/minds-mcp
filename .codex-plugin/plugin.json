@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "Minds",
     "shortDescription": "Test concepts and messages with simulated Audiences",
-    "longDescription": "Build evidence-grounded audiences, run synthetic Studies, compare segments, inspect disagreement, and export research results from ChatGPT or Codex.",
+    "longDescription": "Simulate your audience from ChatGPT or Codex: build evidence-grounded Audiences, run Studies, compare segments, inspect disagreement, and export the results.",
     "developerName": "Minds",
     "category": "Productivity",
     "capabilities": [

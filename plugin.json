@@ -11,18 +11,15 @@
   "repository": "https://github.com/minds-ai-co/minds-mcp",
   "license": "MIT",
   "keywords": [
-    "market-research",
-    "synthetic-panel",
-    "consumer-insights",
-    "ai-personas",
+    "audience-simulation",
+    "customer-simulation",
+    "synthetic-audiences",
+    "ai-audiences",
     "concept-testing",
     "message-testing",
+    "pricing-tests",
     "ad-pretesting",
-    "segmentation",
-    "survey",
-    "focus-group",
-    "qualitative-research",
-    "customer-insight",
-    "ux-research"
+    "product-decisions",
+    "marketing-decisions"
   ]
 }
