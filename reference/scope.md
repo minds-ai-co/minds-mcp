@@ -36,7 +36,7 @@ live server response is authoritative.
 
 ## Evidence discipline
 
-Treat synthetic research as decision support:
+Treat audience simulation results as decision support:
 
 1. preserve the original research question;
 2. record the audience definition and study plan;

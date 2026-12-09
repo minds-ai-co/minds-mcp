@@ -3,8 +3,9 @@
 [![smithery badge](https://smithery.ai/badge/alexander-a4p3/minds)](https://smithery.ai/servers/alexander-a4p3/minds)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21711429.svg)](https://doi.org/10.5281/zenodo.21711429)
 
-Run AI market research from your assistant: build synthetic Audiences and run
-Studies for concept testing, message testing, and segment comparison.
+Simulate your audience from your assistant: build simulated Audiences and test
+campaigns, prices and launches before they ship, with concept tests, message
+tests and segment comparisons.
 
 **Endpoint:** `https://getminds.ai/mcp` (streamable HTTP)
 **Docs:** https://getminds.ai/mcp/setup
@@ -32,9 +33,10 @@ platform-specific surfaces; Zenodo preserves versioned release snapshots. See
 
 ## What it does
 
-[Minds](https://getminds.ai) is a synthetic market research platform. This MCP
-server lets ChatGPT, Claude, Cursor, and any other MCP client run customer
-research end to end without leaving the assistant.
+[Minds](https://getminds.ai) simulates your audience so product and marketing
+teams can test every campaign, price and launch before it ships, in minutes
+instead of weeks. This MCP server lets ChatGPT, Claude, Cursor, and any other
+MCP client run those simulations end to end without leaving the assistant.
 
 Describe an audience in a brief ("German Gen Z grocery shoppers", "enterprise IT
 buyers in fintech") and the server runs deep web research to ground that audience
