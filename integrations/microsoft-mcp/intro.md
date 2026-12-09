@@ -1,7 +1,8 @@
-# Minds Synthetic Market Research
+# Minds Audience Simulation
 
-Minds provides grounded synthetic audiences for early, directional market and
-user research. Makers can create or reuse an audience, ask a focused question,
+Minds simulates your audience so product and marketing teams can test every
+campaign, price and launch before it ships, in minutes instead of weeks. Makers
+can create or reuse an audience, ask a focused question,
 prepare a reviewable multi-question study, explicitly confirm it, monitor its
 durable execution, and export the evidence.
 

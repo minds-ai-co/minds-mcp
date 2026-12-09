@@ -1,8 +1,8 @@
 {
   "name": "minds",
-  "displayName": "Minds Market Research",
+  "displayName": "Minds Audience Simulation",
   "version": "2.0.3",
-  "description": "Build synthetic Audiences and run Studies for concept testing, message testing, and segment comparison.",
+  "description": "Simulate your audience and test campaigns, prices and launches before they ship.",
   "author": {
     "name": "Minds",
     "email": "developers@getminds.ai"
@@ -13,19 +13,19 @@
   "license": "MIT",
   "logo": "assets/logo.svg",
   "keywords": [
-    "market-research",
-    "consumer-insights",
-    "synthetic-panels",
+    "audience-simulation",
+    "customer-simulation",
+    "synthetic-audiences",
     "concept-testing",
     "message-testing",
-    "audience-research",
+    "pricing-tests",
     "mcp"
   ],
   "category": "productivity",
   "tags": [
-    "market-research",
-    "customer-insights",
-    "synthetic-panels",
+    "audience-simulation",
+    "customer-simulation",
+    "synthetic-audiences",
     "mcp"
   ],
   "mcpServers": "./cursor.mcp.json"
