@@ -11,17 +11,17 @@
   },
   "name": {
     "short": "Minds",
-    "full": "Minds Synthetic Market Research"
+    "full": "Minds Audience Simulation"
   },
   "description": {
-    "short": "Grounded synthetic audiences and durable market research studies.",
-    "full": "Build grounded synthetic audiences, run concept and message tests, compare segments, execute reviewable multi-question studies, inspect durable progress, and export evidence with Minds."
+    "short": "Audience simulation for product and marketing teams.",
+    "full": "Minds simulates your audience so product and marketing teams can test every campaign, price and launch before it ships. Create or reuse an Audience, run concept and message tests, compare segments, execute reviewable multi-question Studies, follow their progress, and export the evidence."
   },
   "agentConnectors": [
     {
       "id": "minds-market-research",
-      "displayName": "Minds Synthetic Market Research",
-      "description": "Create grounded audiences and run reviewable synthetic market research workflows.",
+      "displayName": "Minds Audience Simulation",
+      "description": "Simulate your audience and test campaigns, prices and launches before they ship.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://getminds.ai/mcp",
