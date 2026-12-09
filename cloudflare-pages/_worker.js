@@ -184,7 +184,7 @@ const page = `<!doctype html>
       </section>
     </main>
     <footer>
-      <p>Minds · Synthetic market research</p>
+      <p>Minds · Audience simulation</p>
       <div class="footer-links">
         <a href="${SETUP_URL}">MCP documentation</a>
         <a href="https://minds-1.gitbook.io/minds-mcp/">GitBook reference</a>

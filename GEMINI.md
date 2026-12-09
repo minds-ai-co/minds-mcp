@@ -1,6 +1,6 @@
 # Minds MCP
 
-Use the Minds MCP tools for evidence-grounded synthetic market research: build
+Use the Minds MCP tools for evidence-grounded audience simulation: build
 audiences, run Studies, compare segments, inspect disagreement, and export
 results.
 

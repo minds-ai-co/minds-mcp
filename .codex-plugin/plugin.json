@@ -1,7 +1,7 @@
 {
   "name": "minds",
   "version": "2.0.3",
-  "description": "Run evidence-grounded synthetic market research with Minds MCP.",
+  "description": "Simulate your audience with Minds MCP and test campaigns, prices and launches before they ship.",
   "author": {
     "name": "Minds",
     "email": "developers@getminds.ai",
@@ -11,17 +11,17 @@
   "repository": "https://github.com/minds-ai-co/minds-mcp",
   "license": "MIT",
   "keywords": [
-    "market-research",
-    "consumer-insights",
-    "synthetic-panels",
+    "audience-simulation",
+    "customer-simulation",
+    "synthetic-audiences",
     "concept-testing",
     "message-testing",
     "mcp"
   ],
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Minds Market Research",
-    "shortDescription": "Test concepts and messages with synthetic Audiences",
+    "displayName": "Minds",
+    "shortDescription": "Test concepts and messages with simulated Audiences",
     "longDescription": "Build evidence-grounded audiences, run synthetic Studies, compare segments, inspect disagreement, and export research results from ChatGPT or Codex.",
     "developerName": "Minds",
     "category": "Productivity",
@@ -36,7 +36,7 @@
     "defaultPrompt": [
       "Test this concept with my target audience",
       "Compare how two customer segments react to this message",
-      "Plan and run a synthetic market research study"
+      "Simulate how my audience reacts to this launch"
     ],
     "brandColor": "#FFDD00",
     "composerIcon": "./assets/logo.svg",

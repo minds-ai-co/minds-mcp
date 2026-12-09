@@ -1,7 +1,7 @@
 # Minds MCP integration reference
 
-Minds is a remote Model Context Protocol server for evidence-grounded synthetic
-market research. It lets an MCP-compatible assistant create Audiences, run
+Minds is a remote Model Context Protocol server for evidence-grounded audience
+simulation. It lets an MCP-compatible assistant create Audiences, run
 Studies, inspect disagreement, and export structured results without leaving the
 assistant.
 
