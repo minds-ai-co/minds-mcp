@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minds",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Simulate your audience and test campaigns, prices and launches before they ship: concept tests, message tests and segment comparisons.",
   "author": {
     "name": "Minds",
