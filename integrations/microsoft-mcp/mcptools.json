@@ -1770,7 +1770,7 @@
         "type": "object",
         "properties": {
           "draft": {
-            "description": "The webapp Audience draft workflow. Preview proposes Minds before Create; id and sha256 identify the exact reviewed roster. Rework revises that draft in place: every change the user asks for while reviewing it (size, market, wording, an axis to drop, a file to add) is preview:true with this id and sha256 and the change as rework, never a new brief. The brief may be omitted on a rework; any option sent with it, such as composition.memberCount or research.files, replaces the draft's stored one. Set preview:false with both id and sha256 only after the user confirms the displayed draft; that confirmation needs nothing else (omit the brief and every other option): the server creates exactly the reviewed draft from its stored request.",
+            "description": "The webapp Audience draft workflow. Preview proposes Minds before Create; id and sha256 identify the exact reviewed roster. Rework revises that draft in place: every change the user asks for while reviewing it (size, market, wording, an axis to drop, a file to add, a source to remove via research.excludeSources) is preview:true with this id and sha256 and the change as rework, never a new brief. The brief may be omitted on a rework; any option sent with it, such as composition.memberCount or research.files, replaces the draft's stored one. Set preview:false with both id and sha256 only after the user confirms the displayed draft; that confirmation needs nothing else (omit the brief and every other option): the server creates exactly the reviewed draft from its stored request.",
             "type": "object",
             "properties": {
               "preview": {
@@ -1860,6 +1860,16 @@
                 "default": true,
                 "description": "Set false to skip Exa web search and extraction completely. The Audience is then grounded only on the brief and supplied files, links, keywords, and structurally parsed respondent data. Note that a study report, questionnaire, screener or respondent dataset grounds the Audience but is deliberately withheld from the members' own knowledge, so it cannot be the evidence they answer from; with nothing else to ground on, the Audience is still created from the brief and its charts and says that its members carry no readable evidence. Leave it true unless the supplied sources include material the members themselves should read.",
                 "type": "boolean"
+              },
+              "excludeSources": {
+                "description": "Sources not to use for this Audience: a page URL, a whole site by its domain with no path (`example.com`), or an uploaded file URL. They are not fetched, not shown as sources and not cited; a chart value only an excluded source supported becomes an assumption. When the brief or an attached file says a study, publisher or site must not be used as a source, put it here. When the user asks to remove a source from a draft, send its URL here with the rework (draft.preview:true, id, sha256): a rework's wording alone does not remove a source. Exclusions add up across reworks. A domain written in the brief without `https://` or `www.` is read as a name, not fetched; pass a page as research.links to use it.",
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                }
               }
             }
           },
@@ -6999,17 +7009,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/audience.5faf117da523.html",
+          "resourceUri": "ui://widget/audience.836013c85ead.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/audience.5faf117da523.html",
+        "openai/outputTemplate": "ui://widget/audience.836013c85ead.html",
         "openai/scopes": [
           "sparks:read"
         ],
-        "ui/resourceUri": "ui://widget/audience.5faf117da523.html"
+        "ui/resourceUri": "ui://widget/audience.836013c85ead.html"
       }
     },
     {
@@ -7094,17 +7104,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/plan.dcff62f08a13.html",
+          "resourceUri": "ui://widget/plan.758b96d7562b.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/plan.dcff62f08a13.html",
+        "openai/outputTemplate": "ui://widget/plan.758b96d7562b.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/plan.dcff62f08a13.html"
+        "ui/resourceUri": "ui://widget/plan.758b96d7562b.html"
       }
     },
     {
@@ -7491,17 +7501,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.1225e0a1753b.html",
+          "resourceUri": "ui://widget/response.7d318887ae44.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.1225e0a1753b.html",
+        "openai/outputTemplate": "ui://widget/response.7d318887ae44.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.1225e0a1753b.html"
+        "ui/resourceUri": "ui://widget/response.7d318887ae44.html"
       }
     },
     {
