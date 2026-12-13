@@ -7,7 +7,8 @@ regenerated from the live server card; let the connected client inspect the
 live tool definition before constructing a call.
 
 The server advertises **55 tools** through ordinary `tools/list` discovery.
-There are **79 canonical callable tools**, excluding aliases.
+The server serves only these tools: any other name, including earlier
+Group, Panel and Spark names, is refused as an unknown tool.
 Access reflects the server annotations; destructive operations may delete or
 replace stored data. Inspect the schema and confirmation requirements before calling.
 
@@ -70,94 +71,6 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | `refresh_study_summary` | Refresh Study Summary | Queues a whole-Study summary refresh after explicit approval. | destructive | flows:write |
 | `plan_study_questions` | Plan a Multi-Question Block in a Study | Deprecated alias of create_study_plan and revise_study_plan; identical behaviour. | destructive | flows:write |
 | `run_study_questions` | Run a Confirmed Multi-Question Block | Deprecated alias of start_study_run; identical behaviour. | destructive | flows:write |
-
-## Legacy names
-
-Earlier tool names stay callable as aliases of canonical tools. New
-integrations should use canonical names; targets may be advertised or hidden.
-
-| Legacy name | Calls |
-| --- | --- |
-| `ask_group` | `ask_audience` |
-| `ask_mind` | `chat_with_mind` |
-| `ask_panel` | `ask_study` |
-| `chat_with_spark` | `chat_with_mind` |
-| `confirm_research_study` | `run_study_questions` |
-| `create_group` | `create_audience` |
-| `create_group_from_brief` | `create_audience_from_brief` |
-| `create_panel` | `create_study` |
-| `create_persona` | `create_mind` |
-| `create_spark` | `create_mind` |
-| `create_study_draft` | `save_study_draft` |
-| `download_mind` | `export_mind` |
-| `export_group` | `export_audience` |
-| `export_panel` | `export_study` |
-| `export_persona` | `export_mind` |
-| `export_spark` | `export_mind` |
-| `get_group` | `get_audience` |
-| `get_group_details` | `get_audience` |
-| `get_group_grounding` | `get_audience` |
-| `get_mind_training_progress` | `get_mind_status` |
-| `get_mind_training_status` | `get_mind_status` |
-| `get_panel_analytics` | `get_study_analytics` |
-| `get_panel_answers` | `get_study_status` |
-| `get_panel_results` | `get_study_status` |
-| `get_panel_status` | `get_study_status` |
-| `get_panel_study` | `get_study_run` |
-| `get_panel_summary` | `get_study_summary` |
-| `get_research_methods` | `list_research_methods` |
-| `get_research_study` | `get_study_run` |
-| `get_study_draft` | `list_study_drafts` |
-| `list_group_formations` | `list_formations` |
-| `list_groups` | `list_audiences` |
-| `list_panels` | `list_studies` |
-| `list_personas` | `list_minds` |
-| `list_sparks` | `list_minds` |
-| `manage_group` | `manage_audience` |
-| `manage_panel` | `manage_study` |
-| `plan_panel_study` | `plan_study_questions` |
-| `plan_research_study` | `plan_study_questions` |
-| `preview_group_dataset_segmentation` | `preview_audience_dataset_segmentation` |
-| `query_panel` | `ask_study` |
-| `recalibrate_group` | `recalibrate_audience` |
-| `refresh_group_grounding` | `recalibrate_audience` |
-| `reground_group` | `recalibrate_audience` |
-| `run_panel_study` | `run_study_questions` |
-| `study_heatmap` | `run_study_heatmap` |
-| `summarize_panel_study` | `get_study_summary` |
-| `update_study_draft` | `save_study_draft` |
-
-## Registered but not advertised
-
-These tools are callable by exact name but are not part of the curated
-discovery response. Registry listings must not describe them as discovered.
-
-| Tool | Purpose |
-| --- | --- |
-| `chat_with_mind` | Sends one self-contained message to a named Mind and returns its response. |
-| `create_audience` | Creates an Audience from existing Minds. |
-| `create_mind` | Creates a Mind — a persona, expert, digital twin, character, respondent, or agent — from a description of who or what it should be, with no form to fill in first. |
-| `export_figma_comments` | Preview completed Study run feedback or saved image heatmap reactions as native Figma comments. |
-| `filter_audience_minds` | Narrows an Audience the account can view to the Minds whose filter attributes match, and lists the attributes present with per-value counts. |
-| `get_audience` | Returns one Audience belonging to the authenticated account: its details, its members, and its research grounding. |
-| `get_billing_catalog` | Read the authenticated user’s existing Stripe subscription prices, response-credit packs and purchase eligibility. |
-| `get_mind_status` | Reports the training progress of a Mind, persona, digital twin, or expert that is still training. |
-| `get_study_analytics` | Returns statistics, analytics, insights, and a quantitative overview across a Study's answered questions. |
-| `get_study_run` | Read a confirmed multi-question run: immutable plan, execution plan, respondent-visible question audit, settled/total progress, answers, method calculations and stage readiness. |
-| `get_study_summary` | Returns saved whole-Study Markdown, evidence blocks and metadata. |
-| `list_minds` | Lists the Minds the authenticated account can open, with name search: its own Minds and Minds shared with it directly, with its team, or through an Audience or Study it owns or can open. |
-| `list_model_connections` | Lists the authenticated team’s model connections with IDs, current revisions, endpoints, and verified text, structured-output, streaming, and tool capabilities. |
-| `manage_audience` | Read or follow an Audience, inspect build progress, update, delete, change its Minds (add_member/remove_member), list or remove the people who accepted an invitation (list_collaborators; remove_collaborator with userId revokes their invitations, without email), or regenerate member images through /api/v1/ endpoints. |
-| `manage_chat` | Create a stateful single-Mind, multi-Mind, or Study chat; send a message; or delete the chat through /api/v1/ endpoints. |
-| `manage_formation` | List, preview, read, create, delete, or recompute an Audience segmentation through /api/v1/ endpoints. |
-| `manage_mind` | Read, update, delete, retrain, or regenerate an existing Mind through the canonical v1 API. |
-| `manage_mind_knowledge` | List, add links, files, or keywords, update, delete, enrich, and inspect a Mind’s knowledge through /api/v1/ endpoints. |
-| `manage_study` | Read, delete, enable or disable link sharing, share with or unshare from the owner's team (set_team_sharing; no invitation is sent), invite collaborators to, list (list_collaborators) or remove (remove_collaborator with userId; revokes their invitations and their read access to the Study's Audiences and Minds, without email) collaborators of, add Audiences to (add_audiences) or remove an Audience from (remove_audience) an existing Study through the v1 API. |
-| `manage_study_template` | Saves a Custom Study template, updates one the user owns, or turns one into an independent editable Study draft in the Minds web app. |
-| `preview_audience_dataset_segmentation` | Enterprise review step for spreadsheet-grounded Audiences. |
-| `run_study_heatmap` | Read or start saved analysis of an assigned image, video, website or supported original file on a Study question. |
-| `share_study_template` | Shares one saved Study template the user owns with specific people by email, lists who has that access, cancels a pending invitation, or removes an accepted member. |
-| `start_billing_checkout` | Start a subscription, response-credit purchase, or auto-recharge consent checkout using the same Stripe billing rules as Minds. |
 
 ## Discovery metadata
 

@@ -116,7 +116,8 @@ function toolsReference(tools, card, meta) {
     "live tool definition before constructing a call.",
     "",
     `The server advertises **${tools.length} tools** through ordinary \`tools/list\` discovery.`,
-    `There are **${meta.counts.callable} canonical callable tools**, excluding aliases.`,
+    "The server serves only these tools: any other name, including earlier",
+    "Group, Panel and Spark names, is refused as an unknown tool.",
     "Access reflects the server annotations; destructive operations may delete or",
     "replace stored data. Inspect the schema and confirmation requirements before calling.",
     "",
@@ -128,41 +129,8 @@ function toolsReference(tools, card, meta) {
   }
   out.push("");
 
-  const aliases = meta?.aliases || meta?.toolAliases;
-  if (aliases && typeof aliases === "object" && Object.keys(aliases).length) {
-    out.push(
-      "## Legacy names",
-      "",
-      "Earlier tool names stay callable as aliases of canonical tools. New",
-      "integrations should use canonical names; targets may be advertised or hidden.",
-      "",
-      "| Legacy name | Calls |",
-      "| --- | --- |",
-    );
-    for (const [alias, target] of Object.entries(aliases).sort(([a], [b]) => a.localeCompare(b))) {
-      out.push(`| \`${alias}\` | \`${typeof target === "string" ? target : target?.name ?? ""}\` |`);
-    }
-    out.push("");
-  }
-
-  const hidden = meta?.hiddenTools;
-  if (Array.isArray(hidden) && hidden.length) {
-    out.push(
-      "## Registered but not advertised",
-      "",
-      "These tools are callable by exact name but are not part of the curated",
-      "discovery response. Registry listings must not describe them as discovered.",
-      "",
-      "| Tool | Purpose |",
-      "| --- | --- |",
-    );
-    for (const entry of [...hidden].sort((a, b) => a.name.localeCompare(b.name))) {
-      const name = typeof entry === "string" ? entry : entry?.name;
-      const description = typeof entry === "string" ? "" : firstSentence(entry?.description);
-      if (name) out.push(`| \`${name}\` | ${description} |`);
-    }
-    out.push("");
-  }
+  // Aliases and unadvertised tools are refused by the server (applyAdvertisedToolFilter),
+  // so they are not listed as callable here.
 
   out.push(
     "## Discovery metadata",
