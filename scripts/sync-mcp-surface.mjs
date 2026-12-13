@@ -129,7 +129,8 @@ function toolsReference(tools, card, meta) {
   }
   out.push("");
 
-  // Aliases and unadvertised tools are refused by the server (applyAdvertisedToolFilter),
+  // Aliases and unadvertised tools are refused by the server (webapp
+  // server/mcp/utils/advertisedToolFilter.ts),
   // so they are not listed as callable here.
 
   out.push(
@@ -171,7 +172,7 @@ async function update(relativePath, next) {
 }
 
 // Validate both snapshots before changing any files. A partial deploy or outage
-// must not publish an incomplete inventory or silently remove hidden tools.
+// must not publish an incomplete inventory.
 const [card, meta] = await Promise.all([fetchJson(CARD_URL), fetchJson(PUBLIC_URL)]);
 const tools = validateSurface(card, meta);
 const names = new Set(tools.map(tool => tool.name));

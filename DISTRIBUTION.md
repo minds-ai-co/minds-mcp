@@ -27,7 +27,6 @@ changes.
 | Behavior change behind an existing tool with compatible inputs and outputs | Update `reference/` and the hosted documentation when the change reaches production. Add a note to an existing review only if the behavior is material to the reviewer. |
 | Tool description, annotations, input schema, output schema, resource, or widget change | Update `reference/`, validate the live discovery response, and amend every open review in place where the submitted metadata or screenshots are now stale. Do not submit a duplicate. |
 | Tool added to or removed from ordinary `tools/list` discovery | Update the documented advertised-tool inventory, client manifests or dashboards that enumerate tools, and every open reviewer record. Re-test discovery in each supported client. |
-| Canonical tool callable only by an explicit known name | Document it as explicit rather than advertised. It does not change registry discovery until it is added to `tools/list`. |
 | Server name, endpoint, transport, authentication, website, repository, icon, or official package metadata change | Publish a new version of the Official MCP Registry metadata, then verify downstream sync and update existing platform submissions in place. |
 | Material change to an immutable GitHub Release or Zenodo snapshot | Publish a new version. Never rewrite an archived snapshot. |
 
