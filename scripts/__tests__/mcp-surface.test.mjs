@@ -108,8 +108,9 @@ test("CLI reports drift without writes, regenerates, and remains idempotent", as
   const generated = await run();
   assert.equal(generated.code, 0, generated.output);
   const reference = await readFile(path.join(root, "reference/tools.md"), "utf8");
-  assert.match(reference, /3 canonical callable tools/);
-  assert.match(reference, /get_panel_study/);
+  assert.match(reference, /serves only these tools/);
+  assert.doesNotMatch(reference, /callable/);
+  assert.doesNotMatch(reference, /get_panel_study/);
   const check = await run("--check");
   assert.equal(check.code, 0, check.output);
   assert.match((await run()).output, /Generated files are current/);
