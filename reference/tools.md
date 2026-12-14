@@ -6,7 +6,7 @@ The remote server is the source of truth for current schemas. This page is
 regenerated from the live server card; let the connected client inspect the
 live tool definition before constructing a call.
 
-The server advertises **55 tools** through ordinary `tools/list` discovery.
+The server advertises **65 tools** through ordinary `tools/list` discovery.
 The server serves only these tools: any other name, including earlier
 Group, Panel and Spark names, is refused as an unknown tool.
 Access reflects the server annotations; destructive operations may delete or
@@ -69,6 +69,16 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | `delete_study_template` | Delete Study Template | Only for saved Study templates; it cannot delete Studies, Audiences, Minds or answers. | destructive | flows:write |
 | `read_study_summary` | Read Study Summary | Reads saved whole-Study Markdown, evidence, generation state and your refresh receipt. | read-only | flows:read |
 | `refresh_study_summary` | Refresh Study Summary | Queues a whole-Study summary refresh after explicit approval. | destructive | flows:write |
+| `create_automation` | Create Automation | Creates a draft automation: a pinned questionnaire (Study template or planned draft revision) asked of a Study's Audiences when its trigger fires (manual, schedule, external webhook or connected source). | writes | flows:write |
+| `update_automation` | Update Automation | Changes an automation's definition or status as a new revision against the revision last read. | destructive | flows:write |
+| `delete_automation` | Delete Automation | Requests deletion: returns a confirmation token and changes nothing until confirmed. | destructive | flows:write |
+| `list_automations` | List Automations | Automations of Studies the caller can view: status, why paused, next run, responses used this month, owner and last three runs. | read-only | flows:read |
+| `get_automation` | Get Automation | One automation with its current and confirmed revision, next run, responses used this month and last ten runs. | read-only | flows:read |
+| `run_automation` | Run Automation | Runs an active automation's confirmed revision now on one item, spending responses within its daily and monthly limits, after explicit confirmation in a later user turn than the one that showed the run's cost; skipping review is not confirmation. | destructive | flows:write |
+| `confirm_automation` | Confirm Automation | Confirms an activation, change, resume or deletion with its token, after explicit confirmation in a later user turn than the one that returned it, agreeing to the shown cost preview and monthly response limit; skipping review is not confirmation. | destructive | flows:write |
+| `list_automation_sources` | List Automation Sources | Integrations the caller has connected that can start an automation (trigger kind source): sourceId, connectionId, item kinds, write-back and filter JSON Schema; needsConnection lists ones to connect. | read-only | flows:read |
+| `preview_automation_run` | Preview Automation Run | Checks what a run would ask on one item, its cost and any blockers, without running or spending; also for drafts. | read-only | flows:write |
+| `restore_automation` | Restore Automation | Undoes a deletion within 30 days. | writes | flows:write |
 | `plan_study_questions` | Plan a Multi-Question Block in a Study | Deprecated alias of create_study_plan and revise_study_plan; identical behaviour. | destructive | flows:write |
 | `run_study_questions` | Run a Confirmed Multi-Question Block | Deprecated alias of start_study_run; identical behaviour. | destructive | flows:write |
 
