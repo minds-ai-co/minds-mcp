@@ -153,7 +153,7 @@ Attachments can be URLs, Minds uploads or files shared in the conversation (uplo
 | `question` | Yes | string | Exactly one respondent-visible standalone question for every Mind in the Audience. The system may classify or reformat it, but any text in this field can reach the Minds and influence their answers. Include only the question and the instructions the Minds should receive. Material the question is about (a pasted newsletter, email, ad copy or concept text) goes in textAttachments, verbatim, not here. Never place planner-only or MCP-client orchestration instructions here. Keep it as short as the ask allows: the question itself and only as much scenario context as the respondent needs to answer it. For a choice or numeric question, set answerContract: the answer type, the scale range and its labels, the choice options and any selection limit live there and are shown and enforced from there, so never restate them in this text (no option lists, no "Answer on a scale from 0 to 10", no "Choose one"). Only without answerContract does the research reader take the answer contract from this text; then state the options as the respondent would read them, with their complete labels, order and selection instructions. Numbered answer options do not by themselves make a request a multi-question battery. An invalid or ambiguous reading stops for retry or planning before execution. |
 | `answerContract` | No | object | Optional answer contract for this one question: type (categorical for exactly one choice, multiselect for several with maxSelections, ranking to order every option, scale with an inclusive finite numeric scaleRange and, when its ends have wording, scaleAnchors (low, high, and mid for an exact middle value), qualitative for a genuinely open answer) plus categoricalOptions or scaleRange. When set, it is the question's executed answer format, used instead of reading the format from the question text, so the question text stays the short ask. Set it whenever the answer format is known; omit it only for a genuinely open question or when the format is not decided. |
 | `name` | No | string | Optional name for the Study created to ask this question. Defaults to the Audience name. |
-| `attachments` | No | array | Files/images processed once and given to every Audience member as context. Accepts a public HTTP(S) URL or a file already in the user's Minds uploads under chat/<userId>/ (its storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: to attach a file from your own machine, upload it first with create_file_upload (one call per file), PUT its bytes to the returned uploadUrl, then pass the returned path here (or the returned url where only a url is accepted). Files shared in the conversation (uploaded or generated images, PDFs, documents) go in the tool's top-level conversationFiles field where the tool has one. A client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Plain text contents (UTF-8 text, Markdown, CSV, JSON) can also go to import_audience_sources. External URLs are copied into Minds storage before a Study is saved or run. temp/, portfolio/ and context/ paths and /api/uploads/file-access/ URLs belong to other owners and are not accepted. A Study does not start until Minds can read every file. |
+| `attachments` | No | array | Files/images processed once and given to every Audience member as context. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources. |
 | `textAttachments` | No | array | Pasted material the question is about: a newsletter, an email, ad copy, a concept or any other text the user shared and wants the Minds to react to. Put it here verbatim, one entry per piece, instead of inside the question. Each entry is stored as a Markdown file and given to the Minds like an uploaded attachment; a brief or background note sent here is read as such and not shown to them. |
 | `conversationFiles` | No | array | Stimulus files given to every Audience member, alongside any attachments. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 
@@ -251,7 +251,7 @@ List or search saved Studies, or read an authorized team catalog, result feed or
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
-| `reporting` | No | object | Optional explicit team reporting scope. teamId is required; query defaults to the saved-result feed when omitted. Use exact IDs and the canonical query fields for dates, template, owner, recorded author, Audience or tracker run. Check reporting.capabilities before requesting current evidence. Supplemental source/validation permissions are independent of team aggregate access. Top-level limit/offset page the requested projection. Activity and template inventory offsets are separate optional windows. For cost planning, use query.costBasis question-answer-v2 with responseUnitCost, replacementRate and currency. This prices saved question-level answer observations over the entire filtered selection, not completed questionnaires, unique people or the current page. Legacy comparisonCost stays per Study; never reinterpret a saved per-Study amount as a response price. Missing Minds spend leaves gross estimates available and net unavailable; supplied spend and revenue estimates are assumptions, not verified savings or business outcomes. Omit searchQuery in this mode. The optional `savedFindings` summary/metric counts nonempty saved string key findings per answered question across the entire filtered scope at question-observation time. It is not a completed-run generation total. Preserve unavailable when the host omits it; do not count only the current event page. For an organization-only Audience selector, use query.organizationAudienceId with view feed and evidence current. It scopes organization validation, source inventory and linked source usage, without changing the Study feed or ROI. Require organization.selection.audienceId and its one-element audienceIds to match the requested ID. Never substitute global figures when selection support or independent source access is unavailable. Source usage is retained distribution-records or knowledge-records, not historical Study usage. Audience-filtered completed-run counts require adoption.audienceCoverage for the exact selectedAudienceId. A complete receipt covers every currently retained eligible answered observation in the selected completion-period run population. Incomplete coverage gives confirmed matches only; zero is not proof of no historical activity. Mixed-Audience runs belong to overlapping subsets. Distinct result-bearing Studies use question time; completed runs use completion time and can include repeated runs of one Study. Never force those totals to agree or infer missing historical completion receipts. Execution dates require adoption.timeCoverage with basis source-bound-saved-answer-commit. completedAt is the final exact saved-answer commit, never a mutable synthesis/recap refresh. If time coverage is incomplete, do not present period run totals/template counts or daily series as complete, including zero. All-time terminal-ID counts may remain available independently, while dated run windows omit undated IDs. Reprocessing a September recap in November does not create November research or move its response costs. For the Studies metric chart, optional summary.studyActivity uses basis first-filtered-result-per-study and UTC. Each distinct result-bearing Study contributes once at its first qualifying result within the exact selected filter; totalStudies and sum(byDay.studies) equal summary.studies independently of event pagination. It is not a count of execution runs or lifetime-first activity. Do not sum usageByDay.studies, which may repeat a Study on different days. Missing studyActivity on an older host is unavailable. Reporting may return status preparing with pendingStudies and retryAfterSeconds. This is asynchronous materialization of already saved research, not a customer research run. Repeat the same read after the delay; do not infer zero activity, missing use cases or complete totals while it prepares. Use bootstrap for bounded Study metadata and studyIds for exact source-ID hydration. It intentionally has empty result/run arrays; do not drain all catalogue pages to open a dashboard. A prepared reporting.materialization receipt describes processing freshness and current source-version checks, never a research date or empirical validity score. For dashboard reads, query.consistency prepared opts into safely published snapshots while additions prepare; omit it for strict-current compatibility. Inspect materialization.complete, refreshingStudies, unavailableStudies, generationDigest and preparation timestamps. sourceVersionCheck published-snapshot is dated prepared data, not fully current source coverage. If complete is false, scope.totals prepared-filtered-set and summary numbers describe admitted snapshots only: never present them as whole-team KPIs, zero activity, complete period counts or financial estimates. Authorized individual findings may remain usable. Page coverage.complete does not certify materialization completeness. For view feed with evidence current, context metrics delivers organization/template context independently of slow activity/media; context activity selects completed activity, and all is the default. Only combine equal generation digests, actor/team and business selection. Independent source, validation and media permissions still apply. |
+| `reporting` | No | object | Optional team reporting scope; teamId is required and searchQuery must be omitted. query defaults to the saved-result feed: use exact IDs and the canonical query fields for dates, template, owner, recorded author, Audience or tracker run. Check reporting.capabilities before requesting current evidence. Top-level limit/offset page the requested projection; activity and template inventory offsets are separate optional windows. For cost planning, use query.costBasis question-answer-v2 with responseUnitCost, replacementRate and currency. For an organization-only Audience selector, use query.organizationAudienceId with view feed and evidence current. For dashboards, query.consistency prepared opts into published snapshots (omit it for strict-current compatibility); with view feed and evidence current, query.context metrics delivers organization/template context independently of slow activity/media, context activity selects completed activity, and all is the default. While reporting prepares, use bootstrap for bounded Study metadata and studyIds for exact sources; do not drain all catalogue pages to open a dashboard. The first page of a reporting result carries readingGuide: follow it before stating any total, count, date, coverage or cost. |
 | `searchQuery` | No | string | Filters by name (case-insensitive, all matches, paged with limit/offset); the closest name when nothing matches. Omit to browse. |
 | `limit` | No | integer | Studies per page, newest first (default 20, max 100). |
 | `offset` | No | integer | Number of Studies to skip; pass nextOffset from the previous page to continue. |
@@ -290,7 +290,7 @@ Requests exactly one respondent-visible question: one standalone question, or on
 | `conversationFiles` | No | array | Stimulus files given to every participating Mind, alongside any evidence.attachments. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 | `study` | No | object | Which Study to ask in. Omit entirely to continue the active Study from this MCP session. |
 | `evidence` | No | object | Material given to every participating Mind for this question, and the policy governing what else it may use. |
-| `response` | No | object | The answer contract (type, scale range, options) and shape of each answer, and whether earlier Study questions carry over. |
+| `response` | No | object | The answer contract (type, scale range, options) and shape of each answer, whether earlier Study questions carry over, and whether to reuse this Study's saved forecast of an identical ask. |
 | `model` | No | object | Model override for this question. Use connection for a verified team model connection, or name with provider; the two are mutually exclusive. |
 
 ## Get Study Status
@@ -748,6 +748,127 @@ Queues a whole-Study summary refresh after explicit approval. Replaces it withou
 | `force` | No | boolean | Regenerate even when message coverage is unchanged, replacing the saved summary. Default: false. |
 | `length` | No | "short", "standard", "detailed" | Default: "standard". |
 | `confirmed` | Yes | true | The user explicitly approved replacing the saved summary without restore history. |
+
+## Create Automation
+
+Tool: `create_automation`
+
+Creates a draft automation: a pinned questionnaire (Study template or planned draft revision) asked of a Study's Audiences when its trigger fires (manual, schedule, external webhook or connected source). Returns a cost preview and a confirmation token; nothing runs until confirmed. Without study.id a new Study is created.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `name` | Yes | string | Name of the automation, 1-120 characters. |
+| `study` | No | object | Where the automation lives. Leave id out to create a new Study. |
+| `definition` | Yes | object | What each run asks, of whom, how and when. |
+| `limits` | No | object | Spending limits, counted in responses (questions x Minds). |
+| `actions` | No | object | What happens after each run. |
+| `idempotencyKey` | No | string | Retry key: a repeated call with the same key returns the same result instead of a second one; for a draft that is not confirmed yet it also returns a new confirmation token, which replaces any token issued before. A create without one gets a generated key, returned in the result. |
+
+## Update Automation
+
+Tool: `update_automation`
+
+Changes an automation's definition or status as a new revision against the revision last read. Pausing, renaming, lower limits, notification and criteria changes apply at once; other changes and every resume return a preview and token and take effect only when confirmed.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `automationId` | Yes | string | The automation's id. |
+| `revision` | Yes | integer | The automation revision last read; a change against an older revision is refused as a conflict. |
+| `name` | No | string | Name of the automation, 1-120 characters. |
+| `definition` | No | object | What each run asks, of whom, how and when. |
+| `limits` | No | object | Spending limits, counted in responses (questions x Minds). |
+| `actions` | No | object | What happens after each run. |
+| `status` | No | "active", "paused" | paused applies at once; active returns a preview and token, and the automation stays paused until the token is confirmed. |
+
+## Delete Automation
+
+Tool: `delete_automation`
+
+Requests deletion: returns a confirmation token and changes nothing until confirmed. A confirmed deletion stops triggers and queued runs, revokes the trigger secret and keeps past runs and the Study; restorable for 30 days.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `automationId` | Yes | string | The automation's id. |
+| `revision` | Yes | integer | The automation revision last read; a change against an older revision is refused as a conflict. |
+| `cancelRunning` | No | boolean | Also cancel runs that already started; queued runs are always cancelled. |
+
+## List Automations
+
+Tool: `list_automations`
+
+Automations of Studies the caller can view: status, why paused, next run, responses used this month, owner and last three runs.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `status` | No | "draft", "active", "paused", "deleted" | Only automations with this status. |
+| `studyId` | No | string | Only the automation of this Study. |
+| `limit` | No | integer | Page size, 1-100. |
+| `offset` | No | integer | Number of entries to skip. |
+
+## Get Automation
+
+Tool: `get_automation`
+
+One automation with its current and confirmed revision, next run, responses used this month and last ten runs.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `automationId` | Yes | string | The automation's id. |
+
+## Run Automation
+
+Tool: `run_automation`
+
+Runs an active automation's confirmed revision now on one item, spending responses within its daily and monthly limits, after explicit confirmation in a later user turn than the one that showed the run's cost; skipping review is not confirmation.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `automationId` | Yes | string | The automation's id. |
+| `item` | No | object | The item this run evaluates. |
+| `idempotencyKey` | No | string | Retry key: a repeated call with the same key returns the same result instead of a second one; for a draft that is not confirmed yet it also returns a new confirmation token, which replaces any token issued before. A create without one gets a generated key, returned in the result. |
+
+## Confirm Automation
+
+Tool: `confirm_automation`
+
+Confirms an activation, change, resume or deletion with its token, after explicit confirmation in a later user turn than the one that returned it, agreeing to the shown cost preview and monthly response limit; skipping review is not confirmation. A changed cost or questionnaire is refused with a new preview and token.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `automationId` | Yes | string | The automation's id. |
+| `token` | Yes | string | The confirmation token from the create, update or delete result, or from a stale refusal. |
+
+## List Automation Sources
+
+Tool: `list_automation_sources`
+
+Integrations the caller has connected that can start an automation (trigger kind source): sourceId, connectionId, item kinds, write-back and filter JSON Schema; needsConnection lists ones to connect.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `sourceId` | No | string | Only this source (its sourceId). |
+
+## Preview Automation Run
+
+Tool: `preview_automation_run`
+
+Checks what a run would ask on one item, its cost and any blockers, without running or spending; also for drafts.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `automationId` | Yes | string | The automation's id. |
+| `item` | No | object | The item this run evaluates. |
+
+## Restore Automation
+
+Tool: `restore_automation`
+
+Undoes a deletion within 30 days. Spends nothing: a confirmed automation comes back paused, an unconfirmed one as a draft.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `automationId` | Yes | string | The automation's id. |
+| `revision` | Yes | integer | The automation revision last read; a change against an older revision is refused as a conflict. |
 
 ## Plan a Multi-Question Block in a Study
 
