@@ -46,10 +46,10 @@
           "question": {
             "type": "string",
             "minLength": 1,
-            "description": "Exactly one respondent-visible standalone question for every Mind in the Audience. The system may classify or reformat it, but any text in this field can reach the Minds and influence their answers. Include only the question and the instructions the Minds should receive. Material the question is about (a pasted newsletter, email, ad copy or concept text) goes in textAttachments, verbatim, not here. Never place planner-only or MCP-client orchestration instructions here. Keep it as short as the ask allows: the question itself and only as much scenario context as the respondent needs to answer it. For a choice or numeric question, set answerContract: the answer type, the scale range and its labels, the choice options and any selection limit live there and are shown and enforced from there, so never restate them in this text (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"). Only without answerContract does the research reader take the answer contract from this text; then state the options as the respondent would read them, with their complete labels, order and selection instructions. Numbered answer options do not by themselves make a request a multi-question battery. An invalid or ambiguous reading stops for retry or planning before execution."
+            "description": "Exactly one respondent-visible standalone question for every Mind in the Audience. Any text here can reach the Minds and influence their answers: only the question and the instructions the Minds should receive, never planner-only or MCP-client orchestration instructions. Material it is about (a pasted newsletter, email, ad copy or concept text) goes in textAttachments, verbatim. Keep it as short as the ask allows: the question plus only the scenario context a respondent needs. For a choice or numeric question set answerContract: type, scale range and labels, options and selection limits live there, so never restate them here (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"). Only without answerContract is the contract read from this text; then state the options as the respondent reads them, with complete labels, order and selection instructions. Numbered answer options alone do not make it a multi-question battery. An invalid or ambiguous reading stops for retry or planning before execution."
           },
           "answerContract": {
-            "description": "Optional answer contract for this one question: type (categorical for exactly one choice, multiselect for several with maxSelections, ranking to order every option, scale with an inclusive finite numeric scaleRange and, when its ends have wording, scaleAnchors (low, high, and mid for an exact middle value), qualitative for a genuinely open answer) plus categoricalOptions or scaleRange. When set, it is the question's executed answer format, used instead of reading the format from the question text, so the question text stays the short ask. Set it whenever the answer format is known; omit it only for a genuinely open question or when the format is not decided.",
+            "description": "Answer format for this one question: type (categorical for exactly one choice, multiselect for several with maxSelections, ranking to order every option, scale with an inclusive finite scaleRange and optional scaleAnchors, qualitative for a genuinely open answer) plus categoricalOptions or scaleRange. When set, it is the executed format and the question text stays the short ask. Set it whenever the format is known; omit it only for a genuinely open or undecided format.",
             "type": "object",
             "properties": {
               "scaleExceptions": {
@@ -188,7 +188,7 @@
                 }
               },
               "scaleAnchors": {
-                "description": "Worded meanings of the scaleRange's ends, as the scale itself words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value and the scale names it, mid. Works for any range: 1-5 satisfaction (\"Very dissatisfied\" / \"Very satisfied\"), 1-7 agreement (\"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"), 0-10 likelihood, 0-100, frequency. Set them here, never in the question text; respondents and Minds read them from here. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                 "type": "object",
                 "properties": {
                   "low": {
@@ -225,7 +225,7 @@
                 "maximum": 100
               },
               "minSelections": {
-                "description": "Minimum choices a respondent must select (an exact count sets it equal to maxSelections); only valid for multiselect responses.",
+                "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 100
@@ -642,7 +642,7 @@
           "question": {
             "type": "string",
             "minLength": 1,
-            "description": "Exactly ONE respondent-visible standalone question or result-dependent adaptive follow-up for every selected Mind. Never concatenate, enumerate, or otherwise place a questionnaire, survey, battery, section, cohesive question set, or two or more known questions in this field. The system may classify or reformat it, but any text here can reach the Minds and influence their answers. Include only the single question and respondent-facing instructions. Material the question is about (a pasted newsletter, email, ad copy or concept text) goes in evidence.textAttachments, verbatim, not here. Never place planner-only or MCP-client orchestration instructions here, nor tool errors, status messages, Minds or other internal links, or your own process notes. Keep it as short as the ask allows: the question itself and only as much scenario context as the respondent needs to answer it. For a choice or numeric question, set response.answerContract: the answer type, the scale range and its labels, the choice options and any selection limit live there and are shown and enforced from there, so never restate them in this text (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"). Only without response.answerContract does the research reader take the answer contract from this text; then state the options as the respondent would read them, with their complete labels, order and selection instructions. Numbered answer options do not by themselves make a request a multi-question battery. An invalid or ambiguous reading stops for retry or planning before execution."
+            "description": "Exactly ONE respondent-visible standalone question or result-dependent adaptive follow-up for every selected Mind. Never concatenate, enumerate, or otherwise place a questionnaire, survey, battery, section, cohesive question set, or two or more known questions in this field. Any text here can reach the Minds and influence their answers: only the question and respondent-facing instructions, never planner-only or MCP-client orchestration instructions, tool errors, status messages, internal links or your own process notes. Material it is about (a pasted newsletter, email, ad copy or concept text) goes in evidence.textAttachments, verbatim. Keep it as short as the ask allows: the question plus only the scenario context a respondent needs. For a choice or numeric question set response.answerContract: type, scale range and labels, options and selection limits live there, so never restate them here (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"). Only without response.answerContract is the contract read from this text; then state the options as the respondent reads them, with complete labels, order and selection instructions. Numbered answer options alone do not make it a multi-question battery. An invalid or ambiguous reading stops for retry or planning before execution."
           },
           "audienceIds": {
             "description": "Optional subset of the Study's Audiences to ask; defaults to all Audiences.",
@@ -820,7 +820,7 @@
             "type": "object",
             "properties": {
               "answerContract": {
-                "description": "Optional answer contract for this one question: type (categorical for exactly one choice, multiselect for several with maxSelections, ranking to order every option, scale with an inclusive finite numeric scaleRange and, when its ends have wording, scaleAnchors (low, high, and mid for an exact middle value), qualitative for a genuinely open answer) plus categoricalOptions or scaleRange. When set, it is the question's executed answer format, used instead of reading the format from the question text, so the question text stays the short ask. Set it whenever the answer format is known; omit it only for a genuinely open question or when the format is not decided.",
+                "description": "Answer format for this one question: type (categorical for exactly one choice, multiselect for several with maxSelections, ranking to order every option, scale with an inclusive finite scaleRange and optional scaleAnchors, qualitative for a genuinely open answer) plus categoricalOptions or scaleRange. When set, it is the executed format and the question text stays the short ask. Set it whenever the format is known; omit it only for a genuinely open or undecided format.",
                 "type": "object",
                 "properties": {
                   "scaleExceptions": {
@@ -959,7 +959,7 @@
                     }
                   },
                   "scaleAnchors": {
-                    "description": "Worded meanings of the scaleRange's ends, as the scale itself words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value and the scale names it, mid. Works for any range: 1-5 satisfaction (\"Very dissatisfied\" / \"Very satisfied\"), 1-7 agreement (\"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"), 0-10 likelihood, 0-100, frequency. Set them here, never in the question text; respondents and Minds read them from here. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                    "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                     "type": "object",
                     "properties": {
                       "low": {
@@ -996,7 +996,7 @@
                     "maximum": 100
                   },
                   "minSelections": {
-                    "description": "Minimum choices a respondent must select (an exact count sets it equal to maxSelections); only valid for multiselect responses.",
+                    "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 100
@@ -1962,8 +1962,7 @@
                 }
               },
               "includeWebSearch": {
-                "default": true,
-                "description": "Set false to skip Exa web search and extraction completely. The Audience is then grounded only on the brief and supplied files, links, keywords, and structurally parsed respondent data. Note that a study report, questionnaire, screener or respondent dataset grounds the Audience but is deliberately withheld from the members' own knowledge, so it cannot be the evidence they answer from; with nothing else to ground on, the Audience is still created from the brief and its charts and says that its members carry no readable evidence. Leave it true unless the supplied sources include material the members themselves should read.",
+                "description": "Whether public web research runs for this Audience. Defaults to true; omit it. Set false only when the user asked for no web research or to use nothing but their own material. Attaching a file, a link or a detailed brief is not such a request: research adds sources next to the supplied material. False skips public web research, at creation and afterwards (research.keywords are still searched): the Audience then stands only on the brief and the supplied files, links, keywords and structurally parsed respondent data. A study report, questionnaire, screener or respondent dataset grounds the Audience but is deliberately withheld from the members' own knowledge, so with web research off they may have nothing to answer from but their profiles. On a draft rework, omit it to keep the draft's setting.",
                 "type": "boolean"
               },
               "excludeSources": {
@@ -2596,7 +2595,7 @@
                     "description": "For schedule: first run as an ISO date-time; one cadence step after confirmation when left out.",
                     "type": "string",
                     "format": "date-time",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    "pattern": "Z$"
                   },
                   "sourceId": {
                     "description": "For source: the sourceId from list_automation_sources.",
@@ -3392,7 +3391,7 @@
                           }
                         },
                         "scaleAnchors": {
-                          "description": "Worded meanings of the scaleRange's ends, as the scale itself words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value and the scale names it, mid. Works for any range: 1-5 satisfaction (\"Very dissatisfied\" / \"Very satisfied\"), 1-7 agreement (\"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"), 0-10 likelihood, 0-100, frequency. Set them here, never in the question text; respondents and Minds read them from here. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                          "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                           "type": "object",
                           "properties": {
                             "low": {
@@ -3429,7 +3428,7 @@
                           "maximum": 100
                         },
                         "minSelections": {
-                          "description": "Minimum choices a respondent must select (an exact count sets it equal to maxSelections); only valid for multiselect responses.",
+                          "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 100
@@ -3518,12 +3517,12 @@
             "additionalProperties": false
           },
           "request": {
-            "description": "Planner input containing the research objective, questionnaire, survey, battery, section, cohesive question set, audit request, or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner can group the complete set into cohesive named modules for one confirmed multi-question run inside the Study; never create one planning request per known question. This request is not sent verbatim to Minds; the exact proposed respondent-visible questions are returned in the draft for review. Write only the user's research brief and context relevant to the research question. Never tool errors, status or retry messages, Minds or other internal links, or your own process notes.",
+            "description": "Planner input: the research objective, questionnaire, survey, battery, section, cohesive question set, audit or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner groups them into named modules for one confirmed multi-question run; never create one planning request per known question. It is not sent verbatim to Minds; the draft returns the exact proposed questions for review. Only the user's brief and relevant context: never tool errors, status or retry messages, internal links or your own process notes.",
             "type": "string",
             "minLength": 1
           },
           "questions": {
-            "description": "Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order, and response formats must not change. The planner is bypassed; every question is stored verbatim, in this order, with exactly this response contract. Cannot be combined with refinement, answers or questionResponses in the same call (refused); suggestQuestionStimuli has no effect here, place files with questionAttachments; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps these questions exactly. Repeated question texts or colliding ids are rejected. A saved Study template's configuration.questions can be passed here (each item's text and response); pass its configuration.methodId as policy.methodId so the template's method runs. Without it a fixed instrument runs as Custom research (guided-research).",
+            "description": "Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order and response formats must not change. No planner runs; each question is stored verbatim, in order, with exactly this response contract. Refused together with refinement, answers or questionResponses; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps the questions exactly. Repeated texts or colliding ids are rejected. A saved Study template's configuration.questions fits here; pass its configuration.methodId as policy.methodId so its method runs (otherwise: Custom research).",
             "minItems": 1,
             "maxItems": 200,
             "type": "array",
@@ -3540,7 +3539,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2000,
-                  "description": "Respondent-visible question text, stored as given. Keep it the short ask with only the scenario context the respondent needs. The answer type, scale range and its end labels (response.scaleAnchors), choice options and selection limits live in response and are shown and enforced from there: never restate them here (no option lists, no \"Answer on a scale from 0 (not at all) to 10 (extremely)\", no \"Choose one\"). Answer options do not belong here: list them in response.categoricalOptions and type the item categorical, multiselect or ranking: a question whose choices exist only in its text and is typed qualitative is answered as free text, every Mind converges on the same most likely wording, and the chart shows one option at 100%. A questionnaire the user supplies verbatim keeps its own wording. Skip and filter instructions (\"No -> go to Q12\", \"only if Q3 = Yes\") do not belong in the text either: transcribe each as askIf. A jump from an answer of item G to item N gives every item between G and N answerNotIn [that answer]; a filter gives answerIn. Tell the person about any instruction you cannot map to exact items and options instead of guessing it."
+                  "description": "Respondent-visible question text, stored as given: the short ask plus only the scenario context a respondent needs. Never restate the answer type, scale range or end labels, options or selection limits (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"): they live in response. Answer options do not belong here: a question whose choices exist only in its text and is typed qualitative is answered as free text and every Mind converges on one wording, so the chart shows one option at 100%. List choices in response.categoricalOptions and type the item categorical, multiselect or ranking. A questionnaire supplied verbatim keeps its wording. Skip and filter instructions (\"No -> go to Q12\", \"only if Q3 = Yes\") become askIf: a jump from item G's answer to item N gives every item between G and N answerNotIn [that answer]; a filter gives answerIn. Tell the person about any instruction you cannot map exactly instead of guessing."
                 },
                 "module": {
                   "description": "Optional module (battery) label. Consecutive questions with the same label form one module.",
@@ -3687,7 +3686,7 @@
                       }
                     },
                     "scaleAnchors": {
-                      "description": "Worded meanings of the scaleRange's ends, as the scale itself words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value and the scale names it, mid. Works for any range: 1-5 satisfaction (\"Very dissatisfied\" / \"Very satisfied\"), 1-7 agreement (\"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"), 0-10 likelihood, 0-100, frequency. Set them here, never in the question text; respondents and Minds read them from here. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                      "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                       "type": "object",
                       "properties": {
                         "low": {
@@ -3724,7 +3723,7 @@
                       "maximum": 100
                     },
                     "minSelections": {
-                      "description": "Minimum choices a respondent must select (an exact count sets it equal to maxSelections); only valid for multiselect responses.",
+                      "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 100
@@ -3734,10 +3733,10 @@
                     "type"
                   ],
                   "additionalProperties": false,
-                  "description": "Exact execution contract for this item. Pick by what the question asks of a respondent: a fixed set of choices is categorical (exactly one) or multiselect (several, with maxSelections); putting every option in order is ranking; a numeric judgement is scale with an inclusive finite numeric scaleRange; only a genuinely open answer in the respondent's own words is qualitative. categorical, multiselect and ranking all carry the choices in categoricalOptions, which keep their exact labels and order even with attachments; files are evidence and do not generate replacement A/B options."
+                  "description": "Exact execution contract for this item, by what it asks of a respondent: a fixed set of choices is categorical (exactly one) or multiselect (several, with maxSelections); putting every option in order is ranking; a numeric judgement is scale (inclusive finite scaleRange), and only a genuinely open answer is qualitative. Choices go in categoricalOptions and keep their labels and order even with attachments; files are evidence and do not generate replacement options."
                 },
                 "askIf": {
-                  "description": "Routing: ask this item only of respondents whose own answer to an earlier item (questionId) matched. Give exactly one of: answerIn or answerNotIn with an earlier categorical or multiselect item's exact option labels; or categoryIn or categoryNotIn for an earlier open (qualitative) item, whose answers are coded into the categories named for it (one frame per item, at most 12) once it has been answered; an answer fitting none of them counts as none. Scale and ranking items cannot gate. Respondents not asked are recorded as not asked and excluded from this item's results.",
+                  "description": "Routing: ask this item only of respondents whose answer to an earlier item (questionId) matched. Exactly one of: answerIn / answerNotIn with an earlier categorical or multiselect item's exact option labels; categoryIn / categoryNotIn for an earlier qualitative item, whose answers are coded into the categories named for it (one frame per item, at most 12; an answer fitting none counts as none). Scale and ranking items cannot gate. Respondents not asked are excluded from this item's results.",
                   "type": "object",
                   "properties": {
                     "questionId": {
@@ -3843,7 +3842,7 @@
             "type": "object",
             "properties": {
               "source": {
-                "description": "The one main source this study is about. When Minds must evaluate pasted text, use kind prompt and put the exact respondent-visible material in content. Keep research objectives, requested questions, and planner-only instructions in request. Content is only the material respondents judge; the planner sets aside anything else it finds there. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "The one main source this study is about. For pasted text Minds must evaluate, use kind prompt with the exact respondent-visible material in content; objectives, requested questions and planner instructions go in request (the planner sets them aside if found in content). A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
                 "type": "object",
                 "properties": {
                   "kind": {
@@ -3883,7 +3882,7 @@
                 ]
               },
               "attachments": {
-                "description": "Files and websites available to the planned Study (one question block, at most 100). With multiple assets, map every question explicitly (use [] for no assets); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into durable Minds storage before the draft is saved. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "Files and websites for the planned Study (one question block, at most 100). With several assets, map every question (use [] for none); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into Minds storage before the draft is saved. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
                 "maxItems": 100,
                 "type": "array",
                 "items": {
@@ -3958,7 +3957,7 @@
                 }
               },
               "suggestQuestionStimuli": {
-                "description": "Default true. Lets the planner assign each attached file or website to one or more questions (attachmentIds on those questions). Pass false to leave questions unassigned unless questionAttachments names them. Only planned drafts (request) use it: with questions (a fixed instrument) no planner runs and it has no effect, so place files on those questions with questionAttachments.",
+                "description": "Default true: the planner may assign attached files and websites to questions. false leaves questions unassigned unless questionAttachments names them. No effect with questions (a fixed instrument): place files there with questionAttachments.",
                 "type": "boolean"
               }
             },
@@ -3969,7 +3968,7 @@
             "type": "object",
             "properties": {
               "methodId": {
-                "description": "Registered research method for the plan's first module: a Study template's configuration.methodId (van-westendorp, gabor-granger, maxdiff, conjoint, kano, nps, top-box, key-drivers, turf, \u2026) or any method list_research_methods reports as executable; anything else is rejected. Works with request (the planner plans for the method) and with questions (kept exactly, asked alongside the tasks a calculator method designs when the Study runs). Configuration the request, questions or answers do not state (a Van Westendorp subject, MaxDiff items, a currency) comes back as confirmation questions. Omit to let the planner choose; a revision keeps the method selected earlier.",
+                "description": "Registered research method for the plan's first module: a Study template's configuration.methodId (van-westendorp, gabor-granger, maxdiff, conjoint, kano, nps, top-box, key-drivers, turf, \u2026) or any executable method from list_research_methods; anything else is rejected. Works with request and with questions (kept exactly, asked alongside the tasks a calculator method designs). Missing configuration (a Van Westendorp subject, MaxDiff items, a currency) comes back as confirmation questions. Omit to let the planner choose; a revision keeps the earlier method.",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80
@@ -4368,12 +4367,12 @@
               "from": {
                 "type": "string",
                 "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                "pattern": "Z$"
               },
               "to": {
                 "type": "string",
                 "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                "pattern": "Z$"
               }
             },
             "required": [
@@ -6480,13 +6479,11 @@
                   },
                   "from": {
                     "type": "string",
-                    "format": "date-time",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    "format": "date-time"
                   },
                   "to": {
                     "type": "string",
-                    "format": "date-time",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    "format": "date-time"
                   },
                   "templateId": {
                     "type": "string",
@@ -6938,8 +6935,7 @@
           "expiresAt": {
             "description": "For grant: expiry within 30 days, ISO 8601.",
             "type": "string",
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            "format": "date-time"
           },
           "requestKey": {
             "description": "For grant: stable UUID retry key; identical retries return the same grant.",
@@ -7822,17 +7818,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/audience.40950b2db8d6.html",
+          "resourceUri": "ui://widget/audience.b9de15897fb1.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/audience.40950b2db8d6.html",
+        "openai/outputTemplate": "ui://widget/audience.b9de15897fb1.html",
         "openai/scopes": [
           "sparks:read"
         ],
-        "ui/resourceUri": "ui://widget/audience.40950b2db8d6.html"
+        "ui/resourceUri": "ui://widget/audience.b9de15897fb1.html"
       }
     },
     {
@@ -7912,17 +7908,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/plan.a1b7cff73b65.html",
+          "resourceUri": "ui://widget/plan.42c2f301c3ca.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/plan.a1b7cff73b65.html",
+        "openai/outputTemplate": "ui://widget/plan.42c2f301c3ca.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/plan.a1b7cff73b65.html"
+        "ui/resourceUri": "ui://widget/plan.42c2f301c3ca.html"
       }
     },
     {
@@ -8305,17 +8301,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.dd315f792c58.html",
+          "resourceUri": "ui://widget/response.f56151feb17e.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.dd315f792c58.html",
+        "openai/outputTemplate": "ui://widget/response.f56151feb17e.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.dd315f792c58.html"
+        "ui/resourceUri": "ui://widget/response.f56151feb17e.html"
       }
     },
     {
@@ -8789,12 +8785,12 @@
             "additionalProperties": false
           },
           "request": {
-            "description": "Planner input containing the research objective, questionnaire, survey, battery, section, cohesive question set, audit request, or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner can group the complete set into cohesive named modules for one confirmed multi-question run inside the Study; never create one planning request per known question. This request is not sent verbatim to Minds; the exact proposed respondent-visible questions are returned in the draft for review. Write only the user's research brief and context relevant to the research question. Never tool errors, status or retry messages, Minds or other internal links, or your own process notes.",
+            "description": "Planner input: the research objective, questionnaire, survey, battery, section, cohesive question set, audit or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner groups them into named modules for one confirmed multi-question run; never create one planning request per known question. It is not sent verbatim to Minds; the draft returns the exact proposed questions for review. Only the user's brief and relevant context: never tool errors, status or retry messages, internal links or your own process notes.",
             "type": "string",
             "minLength": 1
           },
           "questions": {
-            "description": "Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order, and response formats must not change. The planner is bypassed; every question is stored verbatim, in this order, with exactly this response contract. Cannot be combined with refinement, answers or questionResponses in the same call (refused); suggestQuestionStimuli has no effect here, place files with questionAttachments; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps these questions exactly. Repeated question texts or colliding ids are rejected. A saved Study template's configuration.questions can be passed here (each item's text and response); pass its configuration.methodId as policy.methodId so the template's method runs. Without it a fixed instrument runs as Custom research (guided-research).",
+            "description": "Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order and response formats must not change. No planner runs; each question is stored verbatim, in order, with exactly this response contract. Refused together with refinement, answers or questionResponses; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps the questions exactly. Repeated texts or colliding ids are rejected. A saved Study template's configuration.questions fits here; pass its configuration.methodId as policy.methodId so its method runs (otherwise: Custom research).",
             "minItems": 1,
             "maxItems": 200,
             "type": "array",
@@ -8811,7 +8807,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2000,
-                  "description": "Respondent-visible question text, stored as given. Keep it the short ask with only the scenario context the respondent needs. The answer type, scale range and its end labels (response.scaleAnchors), choice options and selection limits live in response and are shown and enforced from there: never restate them here (no option lists, no \"Answer on a scale from 0 (not at all) to 10 (extremely)\", no \"Choose one\"). Answer options do not belong here: list them in response.categoricalOptions and type the item categorical, multiselect or ranking: a question whose choices exist only in its text and is typed qualitative is answered as free text, every Mind converges on the same most likely wording, and the chart shows one option at 100%. A questionnaire the user supplies verbatim keeps its own wording. Skip and filter instructions (\"No -> go to Q12\", \"only if Q3 = Yes\") do not belong in the text either: transcribe each as askIf. A jump from an answer of item G to item N gives every item between G and N answerNotIn [that answer]; a filter gives answerIn. Tell the person about any instruction you cannot map to exact items and options instead of guessing it."
+                  "description": "Respondent-visible question text, stored as given: the short ask plus only the scenario context a respondent needs. Never restate the answer type, scale range or end labels, options or selection limits (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"): they live in response. Answer options do not belong here: a question whose choices exist only in its text and is typed qualitative is answered as free text and every Mind converges on one wording, so the chart shows one option at 100%. List choices in response.categoricalOptions and type the item categorical, multiselect or ranking. A questionnaire supplied verbatim keeps its wording. Skip and filter instructions (\"No -> go to Q12\", \"only if Q3 = Yes\") become askIf: a jump from item G's answer to item N gives every item between G and N answerNotIn [that answer]; a filter gives answerIn. Tell the person about any instruction you cannot map exactly instead of guessing."
                 },
                 "module": {
                   "description": "Optional module (battery) label. Consecutive questions with the same label form one module.",
@@ -8958,7 +8954,7 @@
                       }
                     },
                     "scaleAnchors": {
-                      "description": "Worded meanings of the scaleRange's ends, as the scale itself words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value and the scale names it, mid. Works for any range: 1-5 satisfaction (\"Very dissatisfied\" / \"Very satisfied\"), 1-7 agreement (\"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"), 0-10 likelihood, 0-100, frequency. Set them here, never in the question text; respondents and Minds read them from here. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                      "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                       "type": "object",
                       "properties": {
                         "low": {
@@ -8995,7 +8991,7 @@
                       "maximum": 100
                     },
                     "minSelections": {
-                      "description": "Minimum choices a respondent must select (an exact count sets it equal to maxSelections); only valid for multiselect responses.",
+                      "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 100
@@ -9005,10 +9001,10 @@
                     "type"
                   ],
                   "additionalProperties": false,
-                  "description": "Exact execution contract for this item. Pick by what the question asks of a respondent: a fixed set of choices is categorical (exactly one) or multiselect (several, with maxSelections); putting every option in order is ranking; a numeric judgement is scale with an inclusive finite numeric scaleRange; only a genuinely open answer in the respondent's own words is qualitative. categorical, multiselect and ranking all carry the choices in categoricalOptions, which keep their exact labels and order even with attachments; files are evidence and do not generate replacement A/B options."
+                  "description": "Exact execution contract for this item, by what it asks of a respondent: a fixed set of choices is categorical (exactly one) or multiselect (several, with maxSelections); putting every option in order is ranking; a numeric judgement is scale (inclusive finite scaleRange), and only a genuinely open answer is qualitative. Choices go in categoricalOptions and keep their labels and order even with attachments; files are evidence and do not generate replacement options."
                 },
                 "askIf": {
-                  "description": "Routing: ask this item only of respondents whose own answer to an earlier item (questionId) matched. Give exactly one of: answerIn or answerNotIn with an earlier categorical or multiselect item's exact option labels; or categoryIn or categoryNotIn for an earlier open (qualitative) item, whose answers are coded into the categories named for it (one frame per item, at most 12) once it has been answered; an answer fitting none of them counts as none. Scale and ranking items cannot gate. Respondents not asked are recorded as not asked and excluded from this item's results.",
+                  "description": "Routing: ask this item only of respondents whose answer to an earlier item (questionId) matched. Exactly one of: answerIn / answerNotIn with an earlier categorical or multiselect item's exact option labels; categoryIn / categoryNotIn for an earlier qualitative item, whose answers are coded into the categories named for it (one frame per item, at most 12; an answer fitting none counts as none). Scale and ranking items cannot gate. Respondents not asked are excluded from this item's results.",
                   "type": "object",
                   "properties": {
                     "questionId": {
@@ -9114,7 +9110,7 @@
             "type": "object",
             "properties": {
               "source": {
-                "description": "The one main source this study is about. When Minds must evaluate pasted text, use kind prompt and put the exact respondent-visible material in content. Keep research objectives, requested questions, and planner-only instructions in request. Content is only the material respondents judge; the planner sets aside anything else it finds there. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "The one main source this study is about. For pasted text Minds must evaluate, use kind prompt with the exact respondent-visible material in content; objectives, requested questions and planner instructions go in request (the planner sets them aside if found in content). A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
                 "type": "object",
                 "properties": {
                   "kind": {
@@ -9154,7 +9150,7 @@
                 ]
               },
               "attachments": {
-                "description": "Files and websites available to the planned Study (one question block, at most 100). With multiple assets, map every question explicitly (use [] for no assets); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into durable Minds storage before the draft is saved. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "Files and websites for the planned Study (one question block, at most 100). With several assets, map every question (use [] for none); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into Minds storage before the draft is saved. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
                 "maxItems": 100,
                 "type": "array",
                 "items": {
@@ -9229,7 +9225,7 @@
                 }
               },
               "suggestQuestionStimuli": {
-                "description": "Default true. Lets the planner assign each attached file or website to one or more questions (attachmentIds on those questions). Pass false to leave questions unassigned unless questionAttachments names them. Only planned drafts (request) use it: with questions (a fixed instrument) no planner runs and it has no effect, so place files on those questions with questionAttachments.",
+                "description": "Default true: the planner may assign attached files and websites to questions. false leaves questions unassigned unless questionAttachments names them. No effect with questions (a fixed instrument): place files there with questionAttachments.",
                 "type": "boolean"
               }
             },
@@ -9240,7 +9236,7 @@
             "type": "object",
             "properties": {
               "methodId": {
-                "description": "Registered research method for the plan's first module: a Study template's configuration.methodId (van-westendorp, gabor-granger, maxdiff, conjoint, kano, nps, top-box, key-drivers, turf, \u2026) or any method list_research_methods reports as executable; anything else is rejected. Works with request (the planner plans for the method) and with questions (kept exactly, asked alongside the tasks a calculator method designs when the Study runs). Configuration the request, questions or answers do not state (a Van Westendorp subject, MaxDiff items, a currency) comes back as confirmation questions. Omit to let the planner choose; a revision keeps the method selected earlier.",
+                "description": "Registered research method for the plan's first module: a Study template's configuration.methodId (van-westendorp, gabor-granger, maxdiff, conjoint, kano, nps, top-box, key-drivers, turf, \u2026) or any executable method from list_research_methods; anything else is rejected. Works with request and with questions (kept exactly, asked alongside the tasks a calculator method designs). Missing configuration (a Van Westendorp subject, MaxDiff items, a currency) comes back as confirmation questions. Omit to let the planner choose; a revision keeps the earlier method.",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80
@@ -9512,7 +9508,7 @@
                 }
               },
               "questionResponses": {
-                "description": "Explicit response-format edits, one entry per question. Each entry needs questionId (from the latest draft) plus the type the question actually calls for: categorical for one choice, multiselect for several (with maxSelections), ranking when every Mind orders all categoricalOptions, scale with an inclusive finite numeric scaleRange, and qualitative only for a genuinely open answer. Use this to correct an item whose options ended up inside its text. Not with questions in the same call (refused): a fixed instrument states each item's format in questions.response.",
+                "description": "Response-format edits, one per question: questionId (latest draft) plus the type the question calls for: categorical (one choice), multiselect (several, with maxSelections), ranking (order all categoricalOptions), scale (inclusive finite scaleRange), qualitative only for a genuinely open answer. Use it to fix an item whose options ended up inside its text. Not with questions in the same call (refused).",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -9659,7 +9655,7 @@
                       }
                     },
                     "scaleAnchors": {
-                      "description": "Worded meanings of the scaleRange's ends, as the scale itself words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value and the scale names it, mid. Works for any range: 1-5 satisfaction (\"Very dissatisfied\" / \"Very satisfied\"), 1-7 agreement (\"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"), 0-10 likelihood, 0-100, frequency. Set them here, never in the question text; respondents and Minds read them from here. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                      "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                       "type": "object",
                       "properties": {
                         "low": {
@@ -9696,7 +9692,7 @@
                       "maximum": 100
                     },
                     "minSelections": {
-                      "description": "Minimum choices a respondent must select (an exact count sets it equal to maxSelections); only valid for multiselect responses.",
+                      "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 100
@@ -10145,7 +10141,7 @@
                         "observedAt": {
                           "type": "string",
                           "format": "date-time",
-                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          "pattern": "Z$"
                         }
                       },
                       "required": [
@@ -11432,7 +11428,7 @@
                     "description": "For schedule: first run as an ISO date-time; one cadence step after confirmation when left out.",
                     "type": "string",
                     "format": "date-time",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    "pattern": "Z$"
                   },
                   "sourceId": {
                     "description": "For source: the sourceId from list_automation_sources.",
@@ -12685,7 +12681,7 @@
                           }
                         },
                         "scaleAnchors": {
-                          "description": "Worded meanings of the scaleRange's ends, as the scale itself words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value and the scale names it, mid. Works for any range: 1-5 satisfaction (\"Very dissatisfied\" / \"Very satisfied\"), 1-7 agreement (\"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"), 0-10 likelihood, 0-100, frequency. Set them here, never in the question text; respondents and Minds read them from here. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                          "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                           "type": "object",
                           "properties": {
                             "low": {
@@ -12722,7 +12718,7 @@
                           "maximum": 100
                         },
                         "minSelections": {
-                          "description": "Minimum choices a respondent must select (an exact count sets it equal to maxSelections); only valid for multiselect responses.",
+                          "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 100
