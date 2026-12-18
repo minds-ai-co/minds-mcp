@@ -4847,6 +4847,114 @@
       }
     },
     {
+      "name": "extract_questionnaire",
+      "title": "Extract PDF Questionnaire",
+      "description": "Extracts questions, choices, skip rules and original images from one PDF. Accepts an upload or conversation file. Long reads return a resumable operationId.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "conversationFiles": {
+            "description": "One PDF shared in the conversation to transcribe. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Download URL the chat host supplies for this file."
+                },
+                "file_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The chat host's ID for this file."
+                },
+                "mime_type": {
+                  "description": "MIME type when the host supplies it.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "file_name": {
+                  "description": "File name when the host supplies it.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ]
+            }
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {}
+        },
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Extract PDF Questionnaire",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/fileParams": [
+          "conversationFiles"
+        ],
+        "openai/scopes": [
+          "flows:write"
+        ]
+      }
+    },
+    {
       "name": "get_audience_creation_progress",
       "title": "Audience creation progress",
       "description": "Read-only; never starts or retries work. operationId: creation and member training. audienceId: training, background research, validation.ready (validation's 10-ready-Mind rule), validation.reason MINDS_TRAINING (poll later) or AUDIENCE_TOO_SMALL (add Minds). recalibrationId: its status, retained result or terminal error. Final score needs all members trained and research done.",

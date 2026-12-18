@@ -6,7 +6,7 @@ The remote server is the source of truth for current schemas. This page is
 regenerated from the live server card; let the connected client inspect the
 live tool definition before constructing a call.
 
-The server advertises **65 tools** through ordinary `tools/list` discovery.
+The server advertises **66 tools** through ordinary `tools/list` discovery.
 The server serves only these tools: any other name, including earlier
 Group, Panel and Spark names, is refused as an unknown tool.
 Access reflects the server annotations; destructive operations may delete or
@@ -33,6 +33,7 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | `validate_audience` | Validate an Audience Against Real Surveys | Starts or cancels a validation of an Audience against real survey results: the best-fitting published surveys it finds, listed surveys named in `surveys.benchmarkIds`, your own survey files (questionnaire and results, asked as given), or your own aggregated results passed as `benchmark`. | destructive | sparks:write |
 | `get_audience_validation` | Get an Audience Validation | Reads how closely an Audience matches real surveys. | read-only | sparks:read |
 | `list_studies` | List Studies | List or search saved Studies, or read an authorized team catalog, result feed or tracker snapshot with source identities, full-filter totals and page continuation. | read-only | flows:read |
+| `extract_questionnaire` | Extract PDF Questionnaire | Extracts questions, choices, skip rules and original images from one PDF. | writes | flows:write |
 | `create_study` | Create a Separate Study Workspace | Creates a separate, new Study workspace when the user requests a new workspace. | writes | flows:write |
 | `ask_study` | Ask One Standalone Question in a Study | Requests exactly one respondent-visible question: one standalone question, or one adaptive follow-up whose wording could not be known before earlier results. | destructive | flows:write |
 | `get_study_status` | Get Study Status | Read Study progress, saved replies, uncalibrated forecasts and exports without generating replies. | read-only | flows:read |

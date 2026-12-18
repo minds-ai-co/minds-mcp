@@ -256,6 +256,18 @@ List or search saved Studies, or read an authorized team catalog, result feed or
 | `limit` | No | integer | Studies per page, newest first (default 20, max 100). |
 | `offset` | No | integer | Number of Studies to skip; pass nextOffset from the previous page to continue. |
 
+## Extract PDF Questionnaire
+
+Tool: `extract_questionnaire`
+
+Extracts questions, choices, skip rules and original images from one PDF. Accepts an upload or conversation file. Long reads return a resumable operationId.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `file` | No | object |  |
+| `conversationFiles` | No | array | One PDF shared in the conversation to transcribe. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
+| `operationId` | No | string |  |
+
 ## Create a Separate Study Workspace
 
 Tool: `create_study`
