@@ -1,5 +1,7 @@
 # Minds MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-minds-ai-co-minds-mcp-30d836b8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-minds-ai-co-minds-mcp-30d836b8)
+
 [![smithery badge](https://smithery.ai/badge/alexander-a4p3/minds)](https://smithery.ai/servers/alexander-a4p3/minds)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21711429.svg)](https://doi.org/10.5281/zenodo.21711429)
 
