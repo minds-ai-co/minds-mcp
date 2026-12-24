@@ -6,7 +6,7 @@ The remote server is the source of truth for current schemas. This page is
 regenerated from the live server card; let the connected client inspect the
 live tool definition before constructing a call.
 
-The server advertises **65 tools** through ordinary `tools/list` discovery.
+The server advertises **66 tools** through ordinary `tools/list` discovery.
 The server serves only these tools: any other name, including earlier
 Group, Panel and Spark names, is refused as an unknown tool.
 Access reflects the server annotations; destructive operations may delete or
@@ -17,7 +17,7 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | Tool | Title | Purpose | Access | Scopes |
 | --- | --- | --- | --- | --- |
 | `list_audiences` | List Audiences | For a listing or search reply, include both the returned top-level workspaceUrl and each listed Audience's workspaceUrl verbatim in inline code: scheme, query and trailing slash. | read-only | sparks:read |
-| `list_formations` | List Audience Segmentations | Lists Audience segmentations for filters; may save defaults and recover builds, replacing subgroup memberships. | destructive | sparks:read |
+| `list_formations` | List Audience Segmentations | Lists Audience segmentations for filters. | destructive | sparks:read |
 | `import_audience_sources` | Import Audience Research Sources | Imports supplied UTF-8 text, Markdown, CSV and JSON research files into account-owned storage. | writes | sparks:write |
 | `create_file_upload` | Upload a Local File | Upload a file from your own machine (a local path such as ~/ad.png) into the user's Minds storage, so any tool can attach it. | writes | flows:write |
 | `create_audience_from_brief` | Create a Grounded Audience from a Brief | Builds grounded Audience/Mind profiles with exact segment allocation. | destructive | sparks:write |
@@ -33,13 +33,14 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | `validate_audience` | Validate an Audience Against Real Surveys | Starts or cancels a validation of an Audience against real survey results: the best-fitting published surveys it finds, listed surveys named in `surveys.benchmarkIds`, your own survey files (questionnaire and results, asked as given), or your own aggregated results passed as `benchmark`. | destructive | sparks:write |
 | `get_audience_validation` | Get an Audience Validation | Reads how closely an Audience matches real surveys. | read-only | sparks:read |
 | `list_studies` | List Studies | List or search saved Studies, or read an authorized team catalog, result feed or tracker snapshot with source identities, full-filter totals and page continuation. | read-only | flows:read |
+| `extract_questionnaire` | Extract Questionnaire | Extracts questions, choices and skip rules from one PDF, Word document, presentation, spreadsheet, CSV, text file or image. | writes | flows:write |
 | `create_study` | Create a Separate Study Workspace | Creates a separate, new Study workspace when the user requests a new workspace. | writes | flows:write |
 | `ask_study` | Ask One Standalone Question in a Study | Requests exactly one respondent-visible question: one standalone question, or one adaptive follow-up whose wording could not be known before earlier results. | destructive | flows:write |
 | `get_study_status` | Get Study Status | Read Study progress, saved replies, uncalibrated forecasts and exports without generating replies. | read-only | flows:read |
 | `request_study_answers` | Request Study Replies | Request actual replies (default 8; all=true for all). | destructive | flows:write |
 | `cancel_study_run` | Cancel Study Run | Stop pending Study work; keep saved replies. | destructive | flows:write |
 | `render_study_results` | Show Study Results | Completed Study results or labeled experimental, uncalibrated forecasts. | read-only | flows:read |
-| `export_study` | Export Study Results | Queues Study results export: executive/full reports in PDF/DOCX/PPTX/Markdown; raw CSV/XLS/SPSS SAV. | destructive | flows:read |
+| `export_study` | Export Study Results | Queue Study results as a report (PDF/DOCX/PPTX/Markdown) or raw data (CSV/XLS/SPSS SAV). | destructive | flows:read |
 | `duplicate_study` | Duplicate Study | Permanently copy a Study with its questions and results over the same Audiences. | writes | flows:write |
 | `export_heatmap` | Export Website Heatmap | Exports a completed website heatmap by Study/message ID as a ZIP of stored screenshots and overlays. | destructive | flows:read |
 | `get_study_heatmap` | Read Study Asset Heatmap | Read saved attention by assetKey and, for monadic Studies, variantId, with each stimulus in `assets`. | read-only | flows:read |
@@ -47,14 +48,14 @@ replace stored data. Inspect the schema and confirmation requirements before cal
 | `export_mind` | Export Mind Persona Profile | Exports an existing Mind by ID/name: inline Markdown by default, or PDF/DOCX/PPTX. | destructive | sparks:read |
 | `get_shared_mind_knowledge` | Read Shared Mind Sources | Returns stored public Mind sources/assessments by share ID, including shares outside the private workspace. | read-only | sparks:read |
 | `create_study_plan` | Draft Research in an Existing Study | Saves a non-executing research draft in an existing Study, including a multi-question concept test or survey. | destructive | flows:write |
-| `revise_study_plan` | Revise Study Plan | Revises the saved draft at current draft.id and draft.revision without starting research. | destructive | flows:write |
+| `revise_study_plan` | Revise Study Plan | Revise draft.id at draft.revision without starting research. | destructive | flows:write |
 | `get_study_plan` | Read Study Plan | Reads the latest saved revision and full review of one draft. | read-only | flows:read |
 | `attach_study_audiences` | Attach Audiences to Study | Attaches existing accessible Audiences without removing others, planning or running research. | writes | flows:write |
 | `render_study_plan` | Show Study Plan | Shows a saved Study draft at its current revision for interactive review and confirmation. | read-only | flows:read |
 | `start_study_run` | Start Confirmed Study Run | Runs one reviewed draft revision after explicit confirmation in a later user turn; skipping review is not confirmation. | destructive | flows:write |
 | `resume_study_run` | Resume Study Run | Resumes an existing Study run after explicit user approval: a plan-limited run after the required paid upgrade, or a failed comparison question via retryQuestionIndex (only its failed groups, with the original sources and respondents; also after the run was stopped, which keeps everything else stopped). | destructive | flows:write |
 | `cancel_study_question` | Stop Standalone Study Question | Stops one standalone Study question by runId, or studyId and questionId: queued or preparing stops at once, being answered stops at its next step. | destructive | flows:write |
-| `update_item` | Update Study, Audience or Mind | Renames a Study or Audience or moves it into a folder. | destructive | flows:write, sparks:write |
+| `update_item` | Update Study, Audience or Mind | Renames a Study or Audience, moves it into a folder, or saves an Audience from a share link to your library. | destructive | flows:write, sparks:write |
 | `set_sharing` | Change Study or Audience Sharing | Turns a Study's or Audience's public link or team sharing on or off. | destructive | flows:write, sparks:write |
 | `list_research_methods` | List Research Methods | Lists the research-method catalog without changing or running methods. | read-only | flows:read |
 | `list_study_drafts` | List Study Drafts | Lists a page of unfinished Study draft summaries, newest first, or returns the complete saved planning state for one exact draft ID. | read-only | flows:read |

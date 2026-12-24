@@ -32,7 +32,7 @@ For a listing or search reply, include both the returned top-level workspaceUrl 
 
 Tool: `list_formations`
 
-Lists Audience segmentations for filters; may save defaults and recover builds, replacing subgroup memberships. Ready counts are final. Paged (limit 1–100, default 100); follow pagination.nextOffset.
+Lists Audience segmentations for filters. May prepare missing defaults (private for viewers) and recover builds, replacing subgroup memberships. Building means preparation is in progress. Only ready groups with members are usable. Paged (limit 1–100, default 100). Follow pagination.nextOffset.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
@@ -256,6 +256,18 @@ List or search saved Studies, or read an authorized team catalog, result feed or
 | `limit` | No | integer | Studies per page, newest first (default 20, max 100). |
 | `offset` | No | integer | Number of Studies to skip; pass nextOffset from the previous page to continue. |
 
+## Extract Questionnaire
+
+Tool: `extract_questionnaire`
+
+Extracts questions, choices and skip rules from one PDF, Word document, presentation, spreadsheet, CSV, text file or image. Accepts an upload or conversation file. Include its filename and extension for text and tabular data. Long reads return a resumable operationId.
+
+| Input | Required | Type / allowed values | Guidance |
+| --- | --- | --- | --- |
+| `file` | No | object |  |
+| `conversationFiles` | No | array | One questionnaire file shared in the conversation to transcribe. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
+| `operationId` | No | string |  |
+
 ## Create a Separate Study Workspace
 
 Tool: `create_study`
@@ -297,7 +309,7 @@ Requests exactly one respondent-visible question: one standalone question, or on
 
 Tool: `get_study_status`
 
-Read Study progress, saved replies, uncalibrated forecasts and exports without generating replies. Scope by runId or questionId (including a preparation clientRequestId). A scoped request returns requestProgress.userFacingStatus: open the reply with it.
+Read Study progress, saved replies, uncalibrated forecasts and exports without generating replies. With runId, read analysis for the verified conclusion of that run. If pending, check again. With questionId (including a preparation clientRequestId), open the reply with requestProgress.userFacingStatus when present.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
@@ -348,10 +360,11 @@ Completed Study results or labeled experimental, uncalibrated forecasts. Exactly
 
 Tool: `export_study`
 
-Queues Study results export: executive/full reports in PDF/DOCX/PPTX/Markdown; raw CSV/XLS/SPSS SAV. Returns job/artifact status. Full reports can fetch public HTTPS portraits. force can replace artifacts. Completed exports can irreversibly email the requesting account.
+Queue Study results as a report (PDF/DOCX/PPTX/Markdown) or raw data (CSV/XLS/SPSS SAV). For a custom PDF of selected findings or the conversation, set documentRequest for a download. Reports can fetch public portraits and email the requester. force replaces artifacts.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
+| `documentRequest` | No | string | Omit for an ordinary Study export, including a request for the Study as a PDF. For a custom PDF, supply the user's instructions for the conversation, selected questions or findings, recipient and layout as applicable. A Study run is optional for a custom document. |
 | `format` | No | "pdf", "docx", "pptx", "csv", "xls", "sav", "md", "markdown" | Export format: "pdf" (default), "docx", "pptx", "csv", "xls", "sav", or "md" (also accepts "markdown"). Executive-summary and full-report PPTX exports use a slide-native 16:9 layout. |
 | `kind` | No | "executive_brief", "full_report", "raw_data" | Report kind. Defaults to full_report, except CSV/XLS/SAV which default to raw_data. |
 | `length` | No | "brief", "standard", "detailed" | Requested report detail for executive_brief and full_report exports. |
@@ -451,9 +464,9 @@ Also previews monadic allocations.
 | --- | --- | --- | --- |
 | `monadic` | No | object | Explicit monadic concept test configuration. Select one attached source Audience, at least two named groups (variants), role-scoped uploaded materials and one exact questionnaire. Omit requestedSample to use every eligible Mind in the selected Audience after segment filters; explicit smaller samples remain supported. Omit balanceDimensions for an ordinary random even split. Each question maps shared and group-specific materials explicitly; use empty lists for no exposure. A common material may be shown to all groups or selected groups on a particular question. A variant-owned material must never be exposed to another group, even on a later question. Researcher documents are never participant material. This previews one frozen disjoint assignment for the entire Study and creates no respondent answers. Show actual counts, shortfalls, unsupported tasks and exposure mappings before asking for confirmation. A timed human-response task is unsupported. Use the returned previewId with start_study_run only after the person confirms this exact preview and advanced method. |
 | `study` | No | object | Study id or name. Omit to use the active Study of this MCP session. |
-| `request` | No | string | Planner input: the research objective, questionnaire, survey, battery, section, cohesive question set, audit or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner groups them into named modules for one confirmed multi-question run; never create one planning request per known question. It is not sent verbatim to Minds; the draft returns the exact proposed questions for review. Only the user's brief and relevant context: never tool errors, status or retry messages, internal links or your own process notes. |
-| `questions` | No | array | Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order and response formats must not change. No planner runs; each question is stored verbatim, in order, with exactly this response contract. Refused together with refinement, answers or questionResponses; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps the questions exactly. Repeated texts or colliding ids are rejected. A saved Study template's configuration.questions fits here; pass its configuration.methodId as policy.methodId so its method runs (otherwise: Custom research). |
-| `idempotencyKey` | No | string | Optional stable retry key. When omitted the tool derives one from its own arguments, so a repeated identical call (including a host retry after a timeout) returns the draft revision that was already saved instead of planning again. Pass a fresh key to force a new plan for identical input. |
+| `request` | No | string | Questionnaire, survey, battery, section, cohesive question set or research objective. Include EVERY question already known in this one request. Never create one planning request per known question. The brief is not sent verbatim. Respondents see reviewed draft questions. Exclude errors, status messages, internal links and process notes. |
+| `questions` | No | array | Fixed instrument instead of request. Preserves exact wording, order and response formats, bypassing planning. Use unique texts and ids. Set questionAttachments for stimuli. Supply confirmation answers later with draft id and revision alone. For a template pass configuration.questions and policy.methodId = configuration.methodId, otherwise fixed items use guided-research. |
+| `idempotencyKey` | No | string | Optional retry key. Identical inputs replay the saved revision by default. Supply a fresh key to replan identical inputs. |
 | `conversationFiles` | No | array | Stimulus files for the planned block, added to stimulus.attachments. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 | `stimulus` | No | object | Source and attachments shown to the respondents, with per-question assignments. |
 | `policy` | No | object | Research method and locale for this plan. Each Mind automatically uses its relevant knowledge alongside the assigned Study stimulus. |
@@ -462,14 +475,14 @@ Also previews monadic allocations.
 
 Tool: `revise_study_plan`
 
-Revises the saved draft at current draft.id and draft.revision without starting research. Nest changes in draft.refinement, answers in draft.answers, formats in draft.questionResponses, or exact edits in draft.edits. Replacement questions are top-level questions. Stale revisions fail; answers alone preserve fixed wording. Review the new revision. History is bounded.
+Revise draft.id at draft.revision without starting research. Review the new revision. Use draft.edits.question for one saved item and only changed fields. Its materials replace that item’s set (existing id or new id + upload, option = exact choice label). See draft for other edits.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
 | `study` | No | object | Study id or name. Omit to use the active Study of this MCP session. |
-| `request` | No | string | Planner input: the research objective, questionnaire, survey, battery, section, cohesive question set, audit or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner groups them into named modules for one confirmed multi-question run; never create one planning request per known question. It is not sent verbatim to Minds; the draft returns the exact proposed questions for review. Only the user's brief and relevant context: never tool errors, status or retry messages, internal links or your own process notes. |
-| `questions` | No | array | Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order and response formats must not change. No planner runs; each question is stored verbatim, in order, with exactly this response contract. Refused together with refinement, answers or questionResponses; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps the questions exactly. Repeated texts or colliding ids are rejected. A saved Study template's configuration.questions fits here; pass its configuration.methodId as policy.methodId so its method runs (otherwise: Custom research). |
-| `idempotencyKey` | No | string | Optional stable retry key. When omitted the tool derives one from its own arguments, so a repeated identical call (including a host retry after a timeout) returns the draft revision that was already saved instead of planning again. Pass a fresh key to force a new plan for identical input. |
+| `request` | No | string | Questionnaire, survey, battery, section, cohesive question set or research objective. Include EVERY question already known in this one request. Never create one planning request per known question. The brief is not sent verbatim. Respondents see reviewed draft questions. Exclude errors, status messages, internal links and process notes. |
+| `questions` | No | array | Fixed instrument instead of request. Preserves exact wording, order and response formats, bypassing planning. Use unique texts and ids. Set questionAttachments for stimuli. Supply confirmation answers later with draft id and revision alone. For a template pass configuration.questions and policy.methodId = configuration.methodId, otherwise fixed items use guided-research. |
+| `idempotencyKey` | No | string | Optional retry key. Identical inputs replay the saved revision by default. Supply a fresh key to replan identical inputs. |
 | `conversationFiles` | No | array | Stimulus files for the planned block, added to stimulus.attachments. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 | `stimulus` | No | object | Source and attachments shown to the respondents, with per-question assignments. |
 | `policy` | No | object | Research method and locale for this plan. Each Mind automatically uses its relevant knowledge alongside the assigned Study stimulus. |
@@ -561,7 +574,7 @@ Stops one standalone Study question by runId, or studyId and questionId: queued 
 
 Tool: `update_item`
 
-Renames a Study or Audience or moves it into a folder. Renames a Mind, or records whether its facts come from real research data (mind.factsSource).
+Renames a Study or Audience, moves it into a folder, or saves an Audience from a share link to your library. Renames a Mind, or records whether its facts come from real research data (mind.factsSource).
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
@@ -585,7 +598,8 @@ Turns a Study's or Audience's public link or team sharing on or off.
 | `type` | Yes | "study", "audience" | Kind of item: "study" or "audience". |
 | `study` | No | object | The Study, when type is "study". |
 | `audience` | No | object | The Audience, when type is "audience". |
-| `link` | No | boolean | true turns the public view-only link on: anyone with it can view the item, and a Study link also opens its Audiences and Minds. false turns it off and an earlier link stops working. Send link, team or both. |
+| `link` | No | boolean | true turns link sharing on: anyone with it can view the item, and a Study link also opens its Audiences and Minds. false turns it off and an earlier link stops working. Audience links default to view. |
+| `linkRole` | No | "view", "edit" | Audience links only. Set view or edit on the shared link. Signed-in recipients can save the original Audience to their library. The current role applies to everyone using the link, including previous saves. |
 | `team` | No | boolean | true shares with everyone in the owner's team (no invitation is sent), false stops it. Only the owner changes this. Marketplace listing of an Audience is not changed here. |
 
 ## List Research Methods
@@ -802,7 +816,7 @@ Automations of Studies the caller can view: status, why paused, next run, respon
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
 | `status` | No | "draft", "active", "paused", "deleted" | Only automations with this status. |
-| `studyId` | No | string | Only the automation of this Study. |
+| `studyId` | No | string | List automations belonging to this Study. |
 | `limit` | No | integer | Page size, 1-100. |
 | `offset` | No | integer | Number of entries to skip. |
 
