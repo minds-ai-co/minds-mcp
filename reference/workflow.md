@@ -229,7 +229,7 @@ Starts or cancels a validation of an Audience against real survey results: the b
 | `conversationFiles` | No | array | Survey files shared in the chat, read together with files as one survey. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id. |
 | `benchmark` | No | object | Your own survey results as aggregated shares, to validate against your own numbers instead of files or published surveys. Pass it alone: not with benchmarkIds, files, conversationFiles or findSurveys. It is asked as given (no 8-question minimum, at most 60 questions asked), except questions that are distributions the Audience was built from. Every object is closed (an unknown field is an error), shares are fractions from 0 to 1, and option labels must match exactly between `response` and `targets`. A survey that does not fit is refused before anything is reserved, with every problem listed; fix those and send it again. |
 | `batchId` | No | string | The validation batch to cancel (action `cancel`). |
-| `idempotencyKey` | No | string | Stable UUID for a retried start: the same key returns the same validation instead of starting another. |
+| `idempotencyKey` | No | string | Send a fresh UUID for each newly requested validation, including a new run after a failure. Reuse that UUID and the same inputs on technical retries. Use get_audience_validation to check status. |
 
 ## Get an Audience Validation
 
@@ -768,7 +768,7 @@ Queues a whole-Study summary refresh after explicit approval. Replaces it withou
 
 Tool: `create_automation`
 
-Creates a draft automation: a pinned questionnaire (Study template or planned draft revision) asked of a Study's Audiences when its trigger fires (manual, schedule, external webhook or connected source). Returns a cost preview and a confirmation token; nothing runs until confirmed. Without study.id a new Study is created.
+Creates a draft automation: a pinned questionnaire (Study template or planned draft revision) asked of a Study's Audiences when its trigger fires (manual, schedule, external webhook or connected source). Returns a cost preview and a confirmation token; nothing runs until confirmed. Without study.id a new Study is created. Use a new idempotencyKey per request. Reuse it for identical retries.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
@@ -777,7 +777,7 @@ Creates a draft automation: a pinned questionnaire (Study template or planned dr
 | `definition` | Yes | object | What each run asks, of whom, how and when. |
 | `limits` | No | object | Spending limits, counted in responses (questions x Minds). |
 | `actions` | No | object | What happens after each run. |
-| `idempotencyKey` | No | string | Retry key: a repeated call with the same key returns the same result instead of a second one; for a draft that is not confirmed yet it also returns a new confirmation token, which replaces any token issued before. A create without one gets a generated key, returned in the result. |
+| `idempotencyKey` | No | string | Choose a unique key before sending a new request. Reuse it only to retry the same inputs, including after a lost response. Changing the inputs with the same key causes a conflict. Without a key, identical requests from the same user within 15 minutes count as one. The result includes the key. Retrying an unconfirmed draft replaces its previous confirmation token. |
 
 ## Update Automation
 
@@ -834,13 +834,13 @@ One automation with its current and confirmed revision, next run, responses used
 
 Tool: `run_automation`
 
-Runs an active automation's confirmed revision now on one item, spending responses within its daily and monthly limits, after explicit confirmation in a later user turn than the one that showed the run's cost; skipping review is not confirmation.
+Runs an active automation's confirmed revision now on one item, spending responses within its daily and monthly limits, after explicit confirmation in a later user turn than the one that showed the run's cost; skipping review is not confirmation. Use a new idempotencyKey per request. Reuse it for identical retries.
 
 | Input | Required | Type / allowed values | Guidance |
 | --- | --- | --- | --- |
 | `automationId` | Yes | string | The automation's id. |
 | `item` | No | object | The item this run evaluates. |
-| `idempotencyKey` | No | string | Retry key: a repeated call with the same key returns the same result instead of a second one; for a draft that is not confirmed yet it also returns a new confirmation token, which replaces any token issued before. A create without one gets a generated key, returned in the result. |
+| `idempotencyKey` | No | string | Choose a unique key before sending a new request. Reuse it only to retry the same inputs, including after a lost response. Changing the inputs with the same key causes a conflict. Without a key, identical requests from the same user within 15 minutes count as one. The result includes the key. Retrying an unconfirmed draft replaces its previous confirmation token. |
 
 ## Confirm Automation
 

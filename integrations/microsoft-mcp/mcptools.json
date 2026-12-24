@@ -1837,7 +1837,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -2400,7 +2400,7 @@
     {
       "name": "create_automation",
       "title": "Create Automation",
-      "description": "Creates a draft automation: a pinned questionnaire (Study template or planned draft revision) asked of a Study's Audiences when its trigger fires (manual, schedule, external webhook or connected source). Returns a cost preview and a confirmation token; nothing runs until confirmed. Without study.id a new Study is created.",
+      "description": "Creates a draft automation: a pinned questionnaire (Study template or planned draft revision) asked of a Study's Audiences when its trigger fires (manual, schedule, external webhook or connected source). Returns a cost preview and a confirmation token; nothing runs until confirmed. Without study.id a new Study is created. Use a new idempotencyKey per request. Reuse it for identical retries.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2710,7 +2710,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "description": "Retry key: a repeated call with the same key returns the same result instead of a second one; for a draft that is not confirmed yet it also returns a new confirmation token, which replaces any token issued before. A create without one gets a generated key, returned in the result."
+            "description": "Choose a unique key before sending a new request. Reuse it only to retry the same inputs, including after a lost response. Changing the inputs with the same key causes a conflict. Without a key, identical requests from the same user within 15 minutes count as one. The result includes the key. Retrying an unconfirmed draft replaces its previous confirmation token."
           }
         },
         "required": [
@@ -2756,7 +2756,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -4129,7 +4129,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -5225,7 +5225,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -7408,7 +7408,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -7936,17 +7936,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/audience.032d7d7bdf04.html",
+          "resourceUri": "ui://widget/audience.9ead9c6cf255.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/audience.032d7d7bdf04.html",
+        "openai/outputTemplate": "ui://widget/audience.9ead9c6cf255.html",
         "openai/scopes": [
           "sparks:read"
         ],
-        "ui/resourceUri": "ui://widget/audience.032d7d7bdf04.html"
+        "ui/resourceUri": "ui://widget/audience.9ead9c6cf255.html"
       }
     },
     {
@@ -8422,17 +8422,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.451f30d93e26.html",
+          "resourceUri": "ui://widget/response.d245634f76e5.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.451f30d93e26.html",
+        "openai/outputTemplate": "ui://widget/response.d245634f76e5.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.451f30d93e26.html"
+        "ui/resourceUri": "ui://widget/response.d245634f76e5.html"
       }
     },
     {
@@ -8584,7 +8584,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -10255,7 +10255,7 @@
     {
       "name": "run_automation",
       "title": "Run Automation",
-      "description": "Runs an active automation's confirmed revision now on one item, spending responses within its daily and monthly limits, after explicit confirmation in a later user turn than the one that showed the run's cost; skipping review is not confirmation.",
+      "description": "Runs an active automation's confirmed revision now on one item, spending responses within its daily and monthly limits, after explicit confirmation in a later user turn than the one that showed the run's cost; skipping review is not confirmation. Use a new idempotencyKey per request. Reuse it for identical retries.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10316,7 +10316,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "description": "Retry key: a repeated call with the same key returns the same result instead of a second one; for a draft that is not confirmed yet it also returns a new confirmation token, which replaces any token issued before. A create without one gets a generated key, returned in the result."
+            "description": "Choose a unique key before sending a new request. Reuse it only to retry the same inputs, including after a lost response. Changing the inputs with the same key causes a conflict. Without a key, identical requests from the same user within 15 minutes count as one. The result includes the key. Retrying an unconfirmed draft replaces its previous confirmation token."
           }
         },
         "required": [
@@ -10361,7 +10361,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -12180,7 +12180,7 @@
             ]
           },
           "idempotencyKey": {
-            "description": "The create's retry key; repeating the create with it returns the same draft and, while it is not confirmed, a new confirmation token.",
+            "description": "The accepted retry key. Reuse it with unchanged inputs to retrieve the same draft or manual run. Retrying an unconfirmed draft replaces its confirmation token.",
             "type": [
               "string",
               "null"
@@ -13588,7 +13588,7 @@
             "format": "uuid"
           },
           "idempotencyKey": {
-            "description": "Stable UUID for a retried start: the same key returns the same validation instead of starting another.",
+            "description": "Send a fresh UUID for each newly requested validation, including a new run after a failure. Reuse that UUID and the same inputs on technical retries. Use get_audience_validation to check status.",
             "type": "string",
             "format": "uuid"
           }
