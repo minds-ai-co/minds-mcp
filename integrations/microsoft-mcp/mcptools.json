@@ -188,7 +188,7 @@
                 }
               },
               "scaleAnchors": {
-                "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                "description": "Use the scale\u2019s exact end labels in low and high. Include mid only for a named exact midpoint. Labels describe scaleRange without limiting values. Omit when ends are unlabelled.",
                 "type": "object",
                 "properties": {
                   "low": {
@@ -959,7 +959,7 @@
                     }
                   },
                   "scaleAnchors": {
-                    "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                    "description": "Use the scale\u2019s exact end labels in low and high. Include mid only for a named exact midpoint. Labels describe scaleRange without limiting values. Omit when ends are unlabelled.",
                     "type": "object",
                     "properties": {
                       "low": {
@@ -2415,7 +2415,7 @@
             "type": "object",
             "properties": {
               "id": {
-                "description": "Existing Study the caller can edit; one automation per Study.",
+                "description": "Existing Study the caller can edit. A Study can have multiple independent automations.",
                 "type": "string",
                 "format": "uuid"
               },
@@ -3391,7 +3391,7 @@
                           }
                         },
                         "scaleAnchors": {
-                          "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                          "description": "Use the scale\u2019s exact end labels in low and high. Include mid only for a named exact midpoint. Labels describe scaleRange without limiting values. Omit when ends are unlabelled.",
                           "type": "object",
                           "properties": {
                             "low": {
@@ -3517,12 +3517,12 @@
             "additionalProperties": false
           },
           "request": {
-            "description": "Planner input: the research objective, questionnaire, survey, battery, section, cohesive question set, audit or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner groups them into named modules for one confirmed multi-question run; never create one planning request per known question. It is not sent verbatim to Minds; the draft returns the exact proposed questions for review. Only the user's brief and relevant context: never tool errors, status or retry messages, internal links or your own process notes.",
+            "description": "Questionnaire, survey, battery, section, cohesive question set or research objective. Include EVERY question already known in this one request. Never create one planning request per known question. The brief is not sent verbatim. Respondents see reviewed draft questions. Exclude errors, status messages, internal links and process notes.",
             "type": "string",
             "minLength": 1
           },
           "questions": {
-            "description": "Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order and response formats must not change. No planner runs; each question is stored verbatim, in order, with exactly this response contract. Refused together with refinement, answers or questionResponses; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps the questions exactly. Repeated texts or colliding ids are rejected. A saved Study template's configuration.questions fits here; pass its configuration.methodId as policy.methodId so its method runs (otherwise: Custom research).",
+            "description": "Fixed instrument instead of request. Preserves exact wording, order and response formats, bypassing planning. Use unique texts and ids. Set questionAttachments for stimuli. Supply confirmation answers later with draft id and revision alone. For a template pass configuration.questions and policy.methodId = configuration.methodId, otherwise fixed items use guided-research.",
             "minItems": 1,
             "maxItems": 200,
             "type": "array",
@@ -3539,7 +3539,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2000,
-                  "description": "Respondent-visible question text, stored as given: the short ask plus only the scenario context a respondent needs. Never restate the answer type, scale range or end labels, options or selection limits (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"): they live in response. Answer options do not belong here: a question whose choices exist only in its text and is typed qualitative is answered as free text and every Mind converges on one wording, so the chart shows one option at 100%. List choices in response.categoricalOptions and type the item categorical, multiselect or ranking. A questionnaire supplied verbatim keeps its wording. Skip and filter instructions (\"No -> go to Q12\", \"only if Q3 = Yes\") become askIf: a jump from item G's answer to item N gives every item between G and N answerNotIn [that answer]; a filter gives answerIn. Tell the person about any instruction you cannot map exactly instead of guessing."
+                  "description": "Respondent-visible wording. Preserve supplied text verbatim. When authoring, include the ask and necessary scenario only. Answer options do not belong here. Choices typed here alone are answered as free text. Put choices, limits, scale and anchors in response. Map filters to askIf. A jump from G to N sets answerNotIn on intervening items, a filter uses answerIn. Flag instructions that cannot be mapped to exact items/options."
                 },
                 "module": {
                   "description": "Optional module (battery) label. Consecutive questions with the same label form one module.",
@@ -3686,7 +3686,7 @@
                       }
                     },
                     "scaleAnchors": {
-                      "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                      "description": "Use the scale\u2019s exact end labels in low and high. Include mid only for a named exact midpoint. Labels describe scaleRange without limiting values. Omit when ends are unlabelled.",
                       "type": "object",
                       "properties": {
                         "low": {
@@ -3733,10 +3733,10 @@
                     "type"
                   ],
                   "additionalProperties": false,
-                  "description": "Exact execution contract for this item, by what it asks of a respondent: a fixed set of choices is categorical (exactly one) or multiselect (several, with maxSelections); putting every option in order is ranking; a numeric judgement is scale (inclusive finite scaleRange), and only a genuinely open answer is qualitative. Choices go in categoricalOptions and keep their labels and order even with attachments; files are evidence and do not generate replacement options."
+                  "description": "Use qualitative for genuinely open text, categorical for exactly one choice, multiselect for several (maxSelections), ranking for putting every option in order, scale for numeric judgement (inclusive scaleRange). Keep exact labels and order in categoricalOptions, including when files are attached."
                 },
                 "askIf": {
-                  "description": "Routing: ask this item only of respondents whose answer to an earlier item (questionId) matched. Exactly one of: answerIn / answerNotIn with an earlier categorical or multiselect item's exact option labels; categoryIn / categoryNotIn for an earlier qualitative item, whose answers are coded into the categories named for it (one frame per item, at most 12; an answer fitting none counts as none). Scale and ranking items cannot gate. Respondents not asked are excluded from this item's results.",
+                  "description": "Condition on an earlier questionId. Use exactly one of answerIn/answerNotIn for exact categorical or multiselect labels, or categoryIn/categoryNotIn for coded qualitative categories (one frame of at most 12 categories, unmatched means none). Scale and ranking cannot gate. Excluded respondents are recorded as not asked.",
                   "type": "object",
                   "properties": {
                     "questionId": {
@@ -3799,7 +3799,7 @@
             }
           },
           "idempotencyKey": {
-            "description": "Optional stable retry key. When omitted the tool derives one from its own arguments, so a repeated identical call (including a host retry after a timeout) returns the draft revision that was already saved instead of planning again. Pass a fresh key to force a new plan for identical input.",
+            "description": "Optional retry key. Identical inputs replay the saved revision by default. Supply a fresh key to replan identical inputs.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
@@ -3842,7 +3842,7 @@
             "type": "object",
             "properties": {
               "source": {
-                "description": "The one main source this study is about. For pasted text Minds must evaluate, use kind prompt with the exact respondent-visible material in content; objectives, requested questions and planner instructions go in request (the planner sets them aside if found in content). A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "Primary stimulus. For pasted material use kind prompt and the exact respondent-visible material in content. Keep research objectives, questions and instructions in request. See source.url for file locations.",
                 "type": "object",
                 "properties": {
                   "kind": {
@@ -3882,7 +3882,7 @@
                 ]
               },
               "attachments": {
-                "description": "Files and websites for the planned Study (one question block, at most 100). With several assets, map every question (use [] for none); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into Minds storage before the draft is saved. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "Files/websites for this block (max 100). Use stable ids. Remote URLs are copied before saving. For multiple assets set questionAttachments explicitly, including [] where needed. MCP cannot read a local path. Use a public HTTP(S) URL, a Minds upload, or upload first with create_file_upload. For text-based Audience sources use import_audience_sources.",
                 "maxItems": 100,
                 "type": "array",
                 "items": {
@@ -3957,7 +3957,7 @@
                 }
               },
               "suggestQuestionStimuli": {
-                "description": "Default true: the planner may assign attached files and websites to questions. false leaves questions unassigned unless questionAttachments names them. No effect with questions (a fixed instrument): place files there with questionAttachments.",
+                "description": "With request, let the planner assign stimuli (default true). Set false for explicit questionAttachments only. Fixed questions always require explicit placement.",
                 "type": "boolean"
               }
             },
@@ -3968,13 +3968,13 @@
             "type": "object",
             "properties": {
               "methodId": {
-                "description": "Registered research method for the plan's first module: a Study template's configuration.methodId (van-westendorp, gabor-granger, maxdiff, conjoint, kano, nps, top-box, key-drivers, turf, \u2026) or any executable method from list_research_methods; anything else is rejected. Works with request and with questions (kept exactly, asked alongside the tasks a calculator method designs). Missing configuration (a Van Westendorp subject, MaxDiff items, a currency) comes back as confirmation questions. Omit to let the planner choose; a revision keeps the earlier method.",
+                "description": "Use a template\u2019s configuration.methodId or an executable id from list_research_methods. Applies to generated and fixed questions. Calculator tasks supplement fixed questions. Missing inputs return for confirmation. Omit to let the planner choose or retain the draft\u2019s method.",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80
               },
               "studyLocale": {
-                "description": "Supported language for the plan, questions, responses, labels, and summary. Only the declared enum values are accepted; omission uses the saved or default language. Set explicitly when the user requests a supported language.",
+                "description": "Language for questions, responses, labels and summary. Omit for the saved/default language.",
                 "type": "string",
                 "enum": [
                   "en",
@@ -4727,10 +4727,16 @@
     {
       "name": "export_study",
       "title": "Export Study Results",
-      "description": "Queues Study results export: executive/full reports in PDF/DOCX/PPTX/Markdown; raw CSV/XLS/SPSS SAV. Returns job/artifact status. Full reports can fetch public HTTPS portraits. force can replace artifacts. Completed exports can irreversibly email the requesting account.",
+      "description": "Queue Study results as a report (PDF/DOCX/PPTX/Markdown) or raw data (CSV/XLS/SPSS SAV). For a custom PDF of selected findings or the conversation, set documentRequest for a download. Reports can fetch public portraits and email the requester. force replaces artifacts.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "documentRequest": {
+            "description": "Omit for an ordinary Study export, including a request for the Study as a PDF. For a custom PDF, supply the user's instructions for the conversation, selected questions or findings, recipient and layout as applicable. A Study run is optional for a custom document.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40000
+          },
           "format": {
             "description": "Export format: \"pdf\" (default), \"docx\", \"pptx\", \"csv\", \"xls\", \"sav\", or \"md\" (also accepts \"markdown\"). Executive-summary and full-report PPTX exports use a slide-native 16:9 layout.",
             "type": "string",
@@ -4769,7 +4775,8 @@
           },
           "scheduledRunId": {
             "description": "Export only the messages produced by one scheduled run of this Study, instead of the whole timeline. Use the run ID from the Study schedule history.",
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "researchResultId": {
             "description": "Export only the selected Research Result. Use its saved user-origin message ID from this Study. Omit for a whole-Study export.",
@@ -4843,6 +4850,114 @@
         "openai/toolInvocation/invoked": "Export request processed",
         "openai/scopes": [
           "flows:read"
+        ]
+      }
+    },
+    {
+      "name": "extract_questionnaire",
+      "title": "Extract Questionnaire",
+      "description": "Extracts questions, choices and skip rules from one PDF, Word document, presentation, spreadsheet, CSV, text file or image. Accepts an upload or conversation file. Include its filename and extension for text and tabular data. Long reads return a resumable operationId.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "conversationFiles": {
+            "description": "One questionnaire file shared in the conversation to transcribe. Files shared in this conversation: uploaded or generated images, PDFs, documents. Each is copied into Minds storage on receipt; its file_id is its attachment id.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Download URL the chat host supplies for this file."
+                },
+                "file_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The chat host's ID for this file."
+                },
+                "mime_type": {
+                  "description": "MIME type when the host supplies it.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "file_name": {
+                  "description": "File name when the host supplies it.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ]
+            }
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {}
+        },
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Extract Questionnaire",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/fileParams": [
+          "conversationFiles"
+        ],
+        "openai/scopes": [
+          "flows:write"
         ]
       }
     },
@@ -5390,7 +5505,7 @@
     {
       "name": "get_study_status",
       "title": "Get Study Status",
-      "description": "Read Study progress, saved replies, uncalibrated forecasts and exports without generating replies. Scope by runId or questionId (including a preparation clientRequestId). A scoped request returns requestProgress.userFacingStatus: open the reply with it.",
+      "description": "Read Study progress, saved replies, uncalibrated forecasts and exports without generating replies. With runId, read analysis for the verified conclusion of that run. If pending, check again. With questionId (including a preparation clientRequestId), open the reply with requestProgress.userFacingStatus when present.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5460,6 +5575,9 @@
       "outputSchema": {
         "type": "object",
         "properties": {
+          "analysis": {
+            "description": "Published analysis of this run. Status is pending during verification. Ready includes summary, keyFindings and, when available, headline and locale."
+          },
           "studyId": {
             "description": "The Study.",
             "type": [
@@ -6162,7 +6280,7 @@
             ]
           },
           "studyId": {
-            "description": "Only the automation of this Study.",
+            "description": "List automations belonging to this Study.",
             "type": "string",
             "format": "uuid"
           },
@@ -6223,7 +6341,7 @@
     {
       "name": "list_formations",
       "title": "List Audience Segmentations",
-      "description": "Lists Audience segmentations for filters; may save defaults and recover builds, replacing subgroup memberships. Ready counts are final. Paged (limit 1\u2013100, default 100); follow pagination.nextOffset.",
+      "description": "Lists Audience segmentations for filters. May prepare missing defaults (private for viewers) and recover builds, replacing subgroup memberships. Building means preparation is in progress. Only ready groups with members are usable. Paged (limit 1\u2013100, default 100). Follow pagination.nextOffset.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7818,17 +7936,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/audience.b9de15897fb1.html",
+          "resourceUri": "ui://widget/audience.032d7d7bdf04.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/audience.b9de15897fb1.html",
+        "openai/outputTemplate": "ui://widget/audience.032d7d7bdf04.html",
         "openai/scopes": [
           "sparks:read"
         ],
-        "ui/resourceUri": "ui://widget/audience.b9de15897fb1.html"
+        "ui/resourceUri": "ui://widget/audience.032d7d7bdf04.html"
       }
     },
     {
@@ -7908,17 +8026,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/plan.42c2f301c3ca.html",
+          "resourceUri": "ui://widget/plan.2a9a41d69fc5.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/plan.42c2f301c3ca.html",
+        "openai/outputTemplate": "ui://widget/plan.2a9a41d69fc5.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/plan.42c2f301c3ca.html"
+        "ui/resourceUri": "ui://widget/plan.2a9a41d69fc5.html"
       }
     },
     {
@@ -7948,6 +8066,9 @@
       "outputSchema": {
         "type": "object",
         "properties": {
+          "analysis": {
+            "description": "Published analysis of this run. Status is pending during verification. Ready includes summary, keyFindings and, when available, headline and locale."
+          },
           "studyId": {
             "description": "The Study.",
             "type": [
@@ -8301,17 +8422,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.f56151feb17e.html",
+          "resourceUri": "ui://widget/response.451f30d93e26.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.f56151feb17e.html",
+        "openai/outputTemplate": "ui://widget/response.451f30d93e26.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.f56151feb17e.html"
+        "ui/resourceUri": "ui://widget/response.451f30d93e26.html"
       }
     },
     {
@@ -8764,7 +8885,7 @@
     {
       "name": "revise_study_plan",
       "title": "Revise Study Plan",
-      "description": "Revises the saved draft at current draft.id and draft.revision without starting research. Nest changes in draft.refinement, answers in draft.answers, formats in draft.questionResponses, or exact edits in draft.edits. Replacement questions are top-level questions. Stale revisions fail; answers alone preserve fixed wording. Review the new revision. History is bounded.",
+      "description": "Revise draft.id at draft.revision without starting research. Review the new revision. Use draft.edits.question for one saved item and only changed fields. Its materials replace that item\u2019s set (existing id or new id + upload, option = exact choice label). See draft for other edits.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8785,12 +8906,12 @@
             "additionalProperties": false
           },
           "request": {
-            "description": "Planner input: the research objective, questionnaire, survey, battery, section, cohesive question set, audit or analysis request. Required for a new draft. Include EVERY question already known in this one request so the planner groups them into named modules for one confirmed multi-question run; never create one planning request per known question. It is not sent verbatim to Minds; the draft returns the exact proposed questions for review. Only the user's brief and relevant context: never tool errors, status or retry messages, internal links or your own process notes.",
+            "description": "Questionnaire, survey, battery, section, cohesive question set or research objective. Include EVERY question already known in this one request. Never create one planning request per known question. The brief is not sent verbatim. Respondents see reviewed draft questions. Exclude errors, status messages, internal links and process notes.",
             "type": "string",
             "minLength": 1
           },
           "questions": {
-            "description": "Fixed instrument: use INSTEAD of request when the user supplies a pre-registered or fixed questionnaire whose wording, order and response formats must not change. No planner runs; each question is stored verbatim, in order, with exactly this response contract. Refused together with refinement, answers or questionResponses; answer the draft's confirmation questions afterwards with draft.id, draft.revision and draft.answers alone, which keeps the questions exactly. Repeated texts or colliding ids are rejected. A saved Study template's configuration.questions fits here; pass its configuration.methodId as policy.methodId so its method runs (otherwise: Custom research).",
+            "description": "Fixed instrument instead of request. Preserves exact wording, order and response formats, bypassing planning. Use unique texts and ids. Set questionAttachments for stimuli. Supply confirmation answers later with draft id and revision alone. For a template pass configuration.questions and policy.methodId = configuration.methodId, otherwise fixed items use guided-research.",
             "minItems": 1,
             "maxItems": 200,
             "type": "array",
@@ -8807,7 +8928,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2000,
-                  "description": "Respondent-visible question text, stored as given: the short ask plus only the scenario context a respondent needs. Never restate the answer type, scale range or end labels, options or selection limits (no option lists, no \"Answer on a scale from 0 to 10\", no \"Choose one\"): they live in response. Answer options do not belong here: a question whose choices exist only in its text and is typed qualitative is answered as free text and every Mind converges on one wording, so the chart shows one option at 100%. List choices in response.categoricalOptions and type the item categorical, multiselect or ranking. A questionnaire supplied verbatim keeps its wording. Skip and filter instructions (\"No -> go to Q12\", \"only if Q3 = Yes\") become askIf: a jump from item G's answer to item N gives every item between G and N answerNotIn [that answer]; a filter gives answerIn. Tell the person about any instruction you cannot map exactly instead of guessing."
+                  "description": "Respondent-visible wording. Preserve supplied text verbatim. When authoring, include the ask and necessary scenario only. Answer options do not belong here. Choices typed here alone are answered as free text. Put choices, limits, scale and anchors in response. Map filters to askIf. A jump from G to N sets answerNotIn on intervening items, a filter uses answerIn. Flag instructions that cannot be mapped to exact items/options."
                 },
                 "module": {
                   "description": "Optional module (battery) label. Consecutive questions with the same label form one module.",
@@ -8954,7 +9075,7 @@
                       }
                     },
                     "scaleAnchors": {
-                      "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                      "description": "Use the scale\u2019s exact end labels in low and high. Include mid only for a named exact midpoint. Labels describe scaleRange without limiting values. Omit when ends are unlabelled.",
                       "type": "object",
                       "properties": {
                         "low": {
@@ -9001,10 +9122,10 @@
                     "type"
                   ],
                   "additionalProperties": false,
-                  "description": "Exact execution contract for this item, by what it asks of a respondent: a fixed set of choices is categorical (exactly one) or multiselect (several, with maxSelections); putting every option in order is ranking; a numeric judgement is scale (inclusive finite scaleRange), and only a genuinely open answer is qualitative. Choices go in categoricalOptions and keep their labels and order even with attachments; files are evidence and do not generate replacement options."
+                  "description": "Use qualitative for genuinely open text, categorical for exactly one choice, multiselect for several (maxSelections), ranking for putting every option in order, scale for numeric judgement (inclusive scaleRange). Keep exact labels and order in categoricalOptions, including when files are attached."
                 },
                 "askIf": {
-                  "description": "Routing: ask this item only of respondents whose answer to an earlier item (questionId) matched. Exactly one of: answerIn / answerNotIn with an earlier categorical or multiselect item's exact option labels; categoryIn / categoryNotIn for an earlier qualitative item, whose answers are coded into the categories named for it (one frame per item, at most 12; an answer fitting none counts as none). Scale and ranking items cannot gate. Respondents not asked are excluded from this item's results.",
+                  "description": "Condition on an earlier questionId. Use exactly one of answerIn/answerNotIn for exact categorical or multiselect labels, or categoryIn/categoryNotIn for coded qualitative categories (one frame of at most 12 categories, unmatched means none). Scale and ranking cannot gate. Excluded respondents are recorded as not asked.",
                   "type": "object",
                   "properties": {
                     "questionId": {
@@ -9067,7 +9188,7 @@
             }
           },
           "idempotencyKey": {
-            "description": "Optional stable retry key. When omitted the tool derives one from its own arguments, so a repeated identical call (including a host retry after a timeout) returns the draft revision that was already saved instead of planning again. Pass a fresh key to force a new plan for identical input.",
+            "description": "Optional retry key. Identical inputs replay the saved revision by default. Supply a fresh key to replan identical inputs.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
@@ -9110,7 +9231,7 @@
             "type": "object",
             "properties": {
               "source": {
-                "description": "The one main source this study is about. For pasted text Minds must evaluate, use kind prompt with the exact respondent-visible material in content; objectives, requested questions and planner instructions go in request (the planner sets them aside if found in content). A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "Primary stimulus. For pasted material use kind prompt and the exact respondent-visible material in content. Keep research objectives, questions and instructions in request. See source.url for file locations.",
                 "type": "object",
                 "properties": {
                   "kind": {
@@ -9150,7 +9271,7 @@
                 ]
               },
               "attachments": {
-                "description": "Files and websites for the planned Study (one question block, at most 100). With several assets, map every question (use [] for none); an asset no question uses is shown with every question. Give each scoped file a stable id. Remote URLs are copied into Minds storage before the draft is saved. A public HTTP(S) URL or a file in the user's Minds uploads (a chat/<userId>/ storage path or its /api/uploads/chat/ URL). MCP cannot read a local path or file:// URL: a file on your own machine is uploaded first with create_file_upload, then its returned path goes here (its returned url in a field that takes only a url); a client that cannot send an HTTP PUT and has no conversationFiles field has no other route: the file is uploaded in the Minds app first. Files shared in the conversation go in conversationFiles; plain text contents (UTF-8 text, Markdown, CSV, JSON) can go to import_audience_sources.",
+                "description": "Files/websites for this block (max 100). Use stable ids. Remote URLs are copied before saving. For multiple assets set questionAttachments explicitly, including [] where needed. MCP cannot read a local path. Use a public HTTP(S) URL, a Minds upload, or upload first with create_file_upload. For text-based Audience sources use import_audience_sources.",
                 "maxItems": 100,
                 "type": "array",
                 "items": {
@@ -9225,7 +9346,7 @@
                 }
               },
               "suggestQuestionStimuli": {
-                "description": "Default true: the planner may assign attached files and websites to questions. false leaves questions unassigned unless questionAttachments names them. No effect with questions (a fixed instrument): place files there with questionAttachments.",
+                "description": "With request, let the planner assign stimuli (default true). Set false for explicit questionAttachments only. Fixed questions always require explicit placement.",
                 "type": "boolean"
               }
             },
@@ -9236,13 +9357,13 @@
             "type": "object",
             "properties": {
               "methodId": {
-                "description": "Registered research method for the plan's first module: a Study template's configuration.methodId (van-westendorp, gabor-granger, maxdiff, conjoint, kano, nps, top-box, key-drivers, turf, \u2026) or any executable method from list_research_methods; anything else is rejected. Works with request and with questions (kept exactly, asked alongside the tasks a calculator method designs). Missing configuration (a Van Westendorp subject, MaxDiff items, a currency) comes back as confirmation questions. Omit to let the planner choose; a revision keeps the earlier method.",
+                "description": "Use a template\u2019s configuration.methodId or an executable id from list_research_methods. Applies to generated and fixed questions. Calculator tasks supplement fixed questions. Missing inputs return for confirmation. Omit to let the planner choose or retain the draft\u2019s method.",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80
               },
               "studyLocale": {
-                "description": "Supported language for the plan, questions, responses, labels, and summary. Only the declared enum values are accepted; omission uses the saved or default language. Set explicitly when the user requests a supported language.",
+                "description": "Language for questions, responses, labels and summary. Omit for the saved/default language.",
                 "type": "string",
                 "enum": [
                   "en",
@@ -9277,6 +9398,267 @@
                 "description": "Save exact edits to draftPlanId and revision without a model call. Preserves method configuration, item IDs and exact wording. Each new revision includes relevant Mind knowledge. Questions are the complete selected instrument in module order, including each item's askIf (omitted means none); method-specific batteries are read-only. Cannot combine with planner inputs.",
                 "type": "object",
                 "properties": {
+                  "question": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "pattern": "^[a-z0-9_-]+$"
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "category": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 200
+                      },
+                      "response": {
+                        "type": "object",
+                        "properties": {
+                          "scaleExceptions": {
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "exclusiveOptions": {
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "optionSets": {
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "condition": {
+                                  "type": "object",
+                                  "properties": {
+                                    "assignmentId": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "levelIds": {
+                                      "minItems": 1,
+                                      "maxItems": 100,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "assignmentId",
+                                    "levelIds"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "options": {
+                                  "minItems": 2,
+                                  "maxItems": 100,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "condition",
+                                "label",
+                                "options"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "qualitative",
+                              "categorical",
+                              "multiselect",
+                              "ranking",
+                              "scale"
+                            ]
+                          },
+                          "unit": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "currency",
+                                  "percentage",
+                                  "duration",
+                                  "length",
+                                  "mass",
+                                  "volume",
+                                  "custom"
+                                ]
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "code"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "scalePoints": {
+                            "minItems": 2,
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "scaleRange": {
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            }
+                          },
+                          "scaleAnchors": {
+                            "type": "object",
+                            "properties": {
+                              "low": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "high": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "mid": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "categoricalOptions": {
+                            "minItems": 2,
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "maxSelections": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "minSelections": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "materials": {
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            "option": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "upload": {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "website"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 255
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "mimeType": {
+                                  "type": "string",
+                                  "maxLength": 255
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 255
+                                },
+                                "path": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
                   "objective": {
                     "type": "string",
                     "minLength": 1,
@@ -9295,9 +9677,15 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "minLength": 1,
                           "maxLength": 80,
                           "pattern": "^[a-z0-9_-]+$"
+                        },
+                        "category": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 200
                         },
                         "moduleId": {
                           "type": "string",
@@ -9312,6 +9700,72 @@
                         "response": {
                           "type": "object",
                           "properties": {
+                            "scaleExceptions": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "exclusiveOptions": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "optionSets": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "condition": {
+                                    "type": "object",
+                                    "properties": {
+                                      "assignmentId": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "levelIds": {
+                                        "minItems": 1,
+                                        "maxItems": 100,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "assignmentId",
+                                      "levelIds"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "options": {
+                                    "minItems": 2,
+                                    "maxItems": 100,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "condition",
+                                  "label",
+                                  "options"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
                             "type": {
                               "type": "string",
                               "enum": [
@@ -9340,8 +9794,7 @@
                                 "code": {
                                   "type": "string",
                                   "minLength": 1,
-                                  "maxLength": 80,
-                                  "description": "ISO 4217 currency code (EUR, USD); % for percentage; singular Intl unit identifier (hour, meter, kilogram, liter) for measurements; or a label of up to 80 characters for custom. Selecting a unit does not convert numbers or impose a range."
+                                  "maxLength": 80
                                 }
                               },
                               "required": [
@@ -9379,13 +9832,33 @@
                                 "type": "number"
                               }
                             },
+                            "scaleAnchors": {
+                              "type": "object",
+                              "properties": {
+                                "low": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "high": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "mid": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                }
+                              },
+                              "additionalProperties": false
+                            },
                             "categoricalOptions": {
                               "minItems": 2,
                               "maxItems": 100,
                               "type": "array",
                               "items": {
-                                "type": "string",
-                                "minLength": 1
+                                "type": "string"
                               }
                             },
                             "maxSelections": {
@@ -9481,11 +9954,11 @@
                 "additionalProperties": false
               },
               "refinement": {
-                "description": "How the user wants the existing draft changed, in the user's terms. Never tool errors, status or retry messages, Minds or other internal links, or your own process notes. Not with questions in the same call (refused): to change a fixed instrument, send the changed instrument as questions.",
+                "description": "Requested changes in the user\u2019s terms. Exclude internal notes, links and errors. For a fixed replacement send questions alone.",
                 "type": "string"
               },
               "answers": {
-                "description": "Answers to the draft confirmation questions. Not with questions in the same call (refused): answer a fixed instrument's confirmation questions with draftPlanId, revision and answers alone, which keeps its questions exactly.",
+                "description": "Answers to confirmation questions. For a fixed instrument send only draft id, revision and answers to preserve its wording.",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -9508,7 +9981,7 @@
                 }
               },
               "questionResponses": {
-                "description": "Response-format edits, one per question: questionId (latest draft) plus the type the question calls for: categorical (one choice), multiselect (several, with maxSelections), ranking (order all categoricalOptions), scale (inclusive finite scaleRange), qualitative only for a genuinely open answer. Use it to fix an item whose options ended up inside its text. Not with questions in the same call (refused).",
+                "description": "Override response formats by saved questionId. Use questions.response\u2019s format rules to correct an item whose options ended up inside its text. For a fixed replacement put each format in questions.response instead.",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -9613,8 +10086,7 @@
                         "code": {
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 80,
-                          "description": "ISO 4217 currency code (EUR, USD); % for percentage; singular Intl unit identifier (hour, meter, kilogram, liter) for measurements; or a label of up to 80 characters for custom. Selecting a unit does not convert numbers or impose a range."
+                          "maxLength": 80
                         }
                       },
                       "required": [
@@ -9624,7 +10096,6 @@
                       "additionalProperties": false
                     },
                     "scalePoints": {
-                      "description": "Exhaustive allowed scale answers in authored order, each with its literal label and numeric value. Omit for an unenumerated range; never fill missing intermediate points.",
                       "minItems": 2,
                       "maxItems": 100,
                       "type": "array",
@@ -9646,7 +10117,6 @@
                       }
                     },
                     "scaleRange": {
-                      "description": "Inclusive finite numeric response bounds as [minimum, maximum], only when specified. Numeric responses may be unbounded. Fractional and wide ranges retain their authored values.",
                       "minItems": 2,
                       "maxItems": 2,
                       "type": "array",
@@ -9655,7 +10125,6 @@
                       }
                     },
                     "scaleAnchors": {
-                      "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
                       "type": "object",
                       "properties": {
                         "low": {
@@ -9677,7 +10146,6 @@
                       "additionalProperties": false
                     },
                     "categoricalOptions": {
-                      "description": "Predefined answer choices; only valid for categorical, multiselect or ranking responses. A ranking orders all of them.",
                       "minItems": 2,
                       "maxItems": 100,
                       "type": "array",
@@ -9686,13 +10154,11 @@
                       }
                     },
                     "maxSelections": {
-                      "description": "Maximum choices a respondent may select; only valid for multiselect responses.",
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 100
                     },
                     "minSelections": {
-                      "description": "Minimum choices a respondent must select (equal to maxSelections for an exact count); multiselect only.",
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 100
@@ -10446,6 +10912,119 @@
                         "response": {
                           "type": "object",
                           "properties": {
+                            "scaleExceptions": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "exclusiveOptions": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "optionSets": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "condition": {
+                                    "type": "object",
+                                    "properties": {
+                                      "assignmentId": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "levelIds": {
+                                        "minItems": 1,
+                                        "maxItems": 100,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "assignmentId",
+                                      "levelIds"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "options": {
+                                    "minItems": 2,
+                                    "maxItems": 100,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "condition",
+                                  "label",
+                                  "options"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "scalePoints": {
+                              "minItems": 2,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "label",
+                                  "value"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "scaleAnchors": {
+                              "type": "object",
+                              "properties": {
+                                "low": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "high": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "mid": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "minSelections": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            },
                             "type": {
                               "type": "string",
                               "enum": [
@@ -10724,8 +11303,16 @@
             }
           },
           "link": {
-            "description": "true turns the public view-only link on: anyone with it can view the item, and a Study link also opens its Audiences and Minds. false turns it off and an earlier link stops working. Send link, team or both.",
+            "description": "true turns link sharing on: anyone with it can view the item, and a Study link also opens its Audiences and Minds. false turns it off and an earlier link stops working. Audience links default to view.",
             "type": "boolean"
+          },
+          "linkRole": {
+            "description": "Audience links only. Set view or edit on the shared link. Signed-in recipients can save the original Audience to their library. The current role applies to everyone using the link, including previous saves.",
+            "type": "string",
+            "enum": [
+              "view",
+              "edit"
+            ]
           },
           "team": {
             "description": "true shares with everyone in the owner's team (no invitation is sent), false stops it. Only the owner changes this. Marketplace listing of an Audience is not changed here.",
@@ -10757,6 +11344,13 @@
             "description": "Whether the public view-only link is on now.",
             "type": [
               "boolean",
+              "null"
+            ]
+          },
+          "linkRole": {
+            "description": "Current Audience link permission, view or edit.",
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -11621,7 +12215,7 @@
     {
       "name": "update_item",
       "title": "Update Study, Audience or Mind",
-      "description": "Renames a Study or Audience or moves it into a folder. Renames a Mind, or records whether its facts come from real research data (mind.factsSource).",
+      "description": "Renames a Study or Audience, moves it into a folder, or saves an Audience from a share link to your library. Renames a Mind, or records whether its facts come from real research data (mind.factsSource).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -11663,6 +12257,11 @@
                 "description": "Audience name, when the ID is not known.",
                 "type": "string",
                 "minLength": 1
+              },
+              "saveFromLink": {
+                "description": "Save the shared Audience to the caller's library by passing the UUID from its share URL. Use type audience. Opening the saved entry uses the original Audience and its current link permission.",
+                "type": "string",
+                "format": "uuid"
               }
             }
           },
@@ -11864,6 +12463,119 @@
                         "response": {
                           "type": "object",
                           "properties": {
+                            "scaleExceptions": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "exclusiveOptions": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "optionSets": {
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "condition": {
+                                    "type": "object",
+                                    "properties": {
+                                      "assignmentId": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "levelIds": {
+                                        "minItems": 1,
+                                        "maxItems": 100,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "assignmentId",
+                                      "levelIds"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "options": {
+                                    "minItems": 2,
+                                    "maxItems": 100,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "condition",
+                                  "label",
+                                  "options"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "scalePoints": {
+                              "minItems": 2,
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "label",
+                                  "value"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "scaleAnchors": {
+                              "type": "object",
+                              "properties": {
+                                "low": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "high": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "mid": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "minSelections": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            },
                             "type": {
                               "type": "string",
                               "enum": [
@@ -12681,7 +13393,7 @@
                           }
                         },
                         "scaleAnchors": {
-                          "description": "Worded meanings of the scaleRange's ends as the scale words them: low (the minimum), high (the maximum) and, only when the range has an exact middle value the scale names, mid (e.g. 1-7 \"Strongly disagree\" / \"Neither agree nor disagree\" / \"Strongly agree\"). Set them here, never in the question text. Labels never restrict the allowed values. Omit when the ends have no wording.",
+                          "description": "Use the scale\u2019s exact end labels in low and high. Include mid only for a named exact midpoint. Labels describe scaleRange without limiting values. Omit when ends are unlabelled.",
                           "type": "object",
                           "properties": {
                             "low": {
