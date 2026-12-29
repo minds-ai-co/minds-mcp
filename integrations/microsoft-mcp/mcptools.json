@@ -8422,17 +8422,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://widget/response.d423d3c57c62.html",
+          "resourceUri": "ui://widget/response.f449e04e297c.html",
           "visibility": [
             "model",
             "app"
           ]
         },
-        "openai/outputTemplate": "ui://widget/response.d423d3c57c62.html",
+        "openai/outputTemplate": "ui://widget/response.f449e04e297c.html",
         "openai/scopes": [
           "flows:read"
         ],
-        "ui/resourceUri": "ui://widget/response.d423d3c57c62.html"
+        "ui/resourceUri": "ui://widget/response.f449e04e297c.html"
       }
     },
     {
