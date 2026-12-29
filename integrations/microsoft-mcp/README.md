@@ -5,9 +5,10 @@ server certification. The package targets the hosted Streamable HTTP endpoint at
 `https://getminds.ai/mcp` and the complete advertised tool surface.
 
 The committed files contain no OAuth client secret, API key, reviewer
-credential, or Azure Key Vault secret. Microsoft retrieves the OAuth
-configuration from the Minds-owned Azure Key Vault named in the generated
-manifest.
+credential, or Azure Key Vault secret. By default the generated manifest uses
+Microsoft's `DCRBasedAuthorization` reference for Dynamic Client Registration
+(no static client secret or Azure Key Vault required); an explicit Azure Key
+Vault URI is also supported if needed.
 
 ## Package contents
 
@@ -42,9 +43,11 @@ production has the same tool metadata.
 
 ```bash
 MICROSOFT_MCP_APP_ID="00000000-0000-0000-0000-000000000000" \
-MICROSOFT_KEY_VAULT_URI="https://example.vault.azure.net/" \
   node integrations/microsoft-mcp/scripts/build-package.mjs
 ```
+
+`MICROSOFT_KEY_VAULT_URI` defaults to `DCRBasedAuthorization` (or accepts
+`https://example.vault.azure.net/` for static Key Vault OAuth).
 
 The generated ZIP is written under `integrations/microsoft-mcp/dist/`, which is
 ignored by Git. Upload that ZIP to the existing Minds offer in Partner Center.

@@ -8,13 +8,21 @@ const root = path.resolve(scriptDir, "..");
 const outputDir = path.join(root, "dist", "package");
 const archive = path.join(root, "dist", "minds-mcp-microsoft-package.zip");
 const appId = process.env.MICROSOFT_MCP_APP_ID;
-const keyVaultUri = process.env.MICROSOFT_KEY_VAULT_URI;
+const keyVaultUri =
+  process.env.MICROSOFT_KEY_VAULT_URI ||
+  process.env.MICROSOFT_AUTH_REFERENCE_ID ||
+  "DCRBasedAuthorization";
 
 if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(appId || "")) {
   throw new Error("MICROSOFT_MCP_APP_ID must be a UUID");
 }
-if (!/^https:\/\/[a-z0-9-]+\.vault\.azure\.net\/$/i.test(keyVaultUri || "")) {
-  throw new Error("MICROSOFT_KEY_VAULT_URI must look like https://name.vault.azure.net/");
+if (
+  keyVaultUri !== "DCRBasedAuthorization" &&
+  !/^https:\/\/[a-z0-9-]+\.vault\.azure\.net\/$/i.test(keyVaultUri || "")
+) {
+  throw new Error(
+    "MICROSOFT_KEY_VAULT_URI must be DCRBasedAuthorization or look like https://name.vault.azure.net/",
+  );
 }
 
 const validation = spawnSync(process.execPath, [path.join(scriptDir, "validate.mjs")], {

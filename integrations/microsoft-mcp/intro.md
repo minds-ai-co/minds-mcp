@@ -29,10 +29,11 @@ stored draft revision.
 
 ## Authentication and setup
 
-Minds uses OAuth 2.1 with PKCE for interactive clients. The Microsoft certified
-connector receives its OAuth configuration through Azure Key Vault. Reviewers
-can find the public setup guide at https://getminds.ai/mcp/setup and contact
-developers@getminds.ai for technical support.
+Minds uses OAuth 2.0 Dynamic Client Registration (`DCRBasedAuthorization`) for
+the Microsoft certified connector and OAuth 2.1 with PKCE for public interactive
+clients. Reviewers can find the public setup guide at
+https://getminds.ai/mcp/setup and contact developers@getminds.ai for technical
+support.
 
 ## Data handling
 
